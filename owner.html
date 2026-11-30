@@ -13,7 +13,6 @@
     scroll-behavior: smooth;
   }
 
-  /* === TEMA EKSKLUSIF OWNER: ROYAL GOLD & OBSIDIAN === */
   :root {
     --own-bg-glow: radial-gradient(circle at 12% 0%, rgba(245, 158, 11, 0.16), transparent 42%),
                    radial-gradient(circle at 88% 8%, rgba(168, 85, 247, 0.14), transparent 45%);
@@ -47,7 +46,6 @@
     background-attachment: fixed;
   }
 
-  /* === TOPBAR RINGKAS OWNER === */
   .own-topbar {
     border-bottom: 2px solid var(--own-gold-border) !important;
     backdrop-filter: blur(14px);
@@ -93,7 +91,6 @@
     border-color: var(--own-gold-border-strong) !important;
   }
 
-  /* === DRAWER MENU GARIS TIGA KHUSUS OWNER === */
   .own-drawer {
     background: var(--own-surface-solid) !important;
     border-left: 2px solid var(--own-gold-border) !important;
@@ -183,7 +180,6 @@
     background: rgba(239, 68, 68, 0.22) !important;
   }
 
-  /* === COMMAND BANNER (HERO KHUSUS OWNER) === */
   .own-hero {
     display: flex;
     align-items: center;
@@ -281,7 +277,6 @@
     background: rgba(245, 158, 11, 0.14) !important;
   }
 
-  /* === QUICK JUMP BAR === */
   .own-jump-bar {
     display: flex;
     gap: 0.65rem;
@@ -309,7 +304,6 @@
     border-color: var(--own-gold-border-strong);
   }
 
-  /* === KARTU STATISTIK VIP === */
   .own-stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -365,7 +359,6 @@
     flex-shrink: 0;
   }
 
-  /* === PANEL & FORM OWNER === */
   .own-panel {
     background: var(--own-surface) !important;
     border: 2px solid var(--own-gold-border) !important;
@@ -436,7 +429,6 @@
     color: var(--own-text-muted);
   }
 
-  /* === SMOOTH SCROLL REVEAL === */
   .kz-reveal {
     opacity: 0;
     transform: translateY(28px) scale(0.985);
@@ -459,7 +451,6 @@
 </head>
 <body class="own-body">
 
-<!-- TOPBAR BERSIH: HANYA LOGO, MODE SIANG/MALAM & MENU GARIS TIGA -->
 <header class="topbar own-topbar">
   <div class="container nav">
     <a class="logo own-logo-wrap" href="index.html">
@@ -473,7 +464,6 @@
   </div>
 </header>
 
-<!-- DRAWER MENU OWNER (TOKO, SALURAN TESTIMONI, ADMIN, OWNER, EMAIL & KELUAR) -->
 <div class="drawerBackdrop" id="ownDrawerBackdrop"></div>
 <aside class="rightDrawer own-drawer" id="ownRightDrawer" aria-hidden="true">
   <div class="drawerHead">
@@ -484,13 +474,11 @@
     <button class="iconbtn" id="ownDrawerClose" type="button" aria-label="Tutup menu">✕</button>
   </div>
 
-  <!-- INFO AKUN & EMAIL OWNER -->
   <div class="own-drawer-profile">
     <span class="own-drawer-profile-label">♛ AKUN TERVERIFIKASI</span>
     <span id="whoami" class="muted">Memuat sesi...</span>
   </div>
 
-  <!-- NAVIGASI HALAMAN -->
   <nav class="own-drawer-links" aria-label="Navigasi Owner">
     <a href="index.html"><span>⌂</span> Toko (Beranda)</a>
     <a href="testimoni.html"><span>📢</span> Saluran Testimoni</a>
@@ -498,14 +486,12 @@
     <a class="is-current" href="owner.html"><span>♛</span> Owner Panel</a>
   </nav>
 
-  <!-- TOMBOL KELUAR -->
   <div class="own-drawer-footer">
     <button class="btn own-logout-btn" id="logout" type="button">⎋ Keluar Akun</button>
   </div>
 </aside>
 
 <main class="container" style="padding:28px 0 76px">
-  <!-- 1. EXECUTIVE OWNER HERO -->
   <section class="own-hero kz-reveal">
     <div>
       <span class="own-eyebrow">♛ EXECUTIVE COMMAND CENTER • PRIVILEGED ACCESS</span>
@@ -518,11 +504,9 @@
     </div>
   </section>
 
-  <!-- STATUS LOGIN / VERIFIKASI ROLE -->
   <div id="notice" class="panel own-panel kz-reveal" style="margin-bottom:1.25rem;">Memeriksa sesi login Owner...</div>
 
   <div id="ownerApp" class="hidden">
-    <!-- NAVIGASI CEPAT ANTAR BAGIAN -->
     <div class="own-jump-bar kz-reveal">
       <a class="own-jump-chip" href="#channelStudio">📢 Saluran Testimoni</a>
       <a class="own-jump-chip" href="#accountManager">👥 Manajemen Akun &amp; Role</a>
@@ -530,7 +514,6 @@
       <a class="own-jump-chip" href="#catalogArchive">🗂️ Arsip Katalog Toko</a>
     </div>
 
-    <!-- 2. STATISTIK VIP -->
     <div class="own-stats">
       <div class="own-stat-card kz-reveal">
         <div>
@@ -555,7 +538,6 @@
       </div>
     </div>
 
-    <!-- 3. MANAJEMEN AKUN & ROLE -->
     <section class="panel own-panel kz-reveal" id="accountManager">
       <div class="own-panel-head">
         <div>
@@ -568,7 +550,6 @@
       <div id="users" style="margin-top:14px"></div>
     </section>
 
-    <!-- 4. KELOLA PRODUK -->
     <section class="panel own-panel kz-reveal" style="margin-top:22px" id="productManager">
       <div class="own-panel-head">
         <div>
@@ -642,7 +623,6 @@
       </div>
     </section>
 
-    <!-- 5. STUDIO SALURAN TESTIMONI (KHUSUS OWNER) -->
     <section class="panel own-panel kz-reveal" style="margin-top:22px" id="channelStudio">
       <div class="own-panel-head">
         <div>
@@ -694,7 +674,6 @@
 <script src="theme.js"></script><script src="owner.js"></script>
 <script>
   document.addEventListener('DOMContentLoaded', () => {
-    // 1. Kontrol Buka/Tutup Menu Garis Tiga Owner
     const menuBtn = document.getElementById('ownMenuBtn');
     const drawer = document.getElementById('ownRightDrawer');
     const backdrop = document.getElementById('ownDrawerBackdrop');
@@ -715,7 +694,6 @@
       if (e.key === 'Escape') toggleDrawer(false);
     });
 
-    // 2. Smooth Scroll Reveal
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (e.isIntersecting) {
@@ -730,31 +708,11 @@
       io.observe(el);
     });
 
-    // 3. Kontrol Saluran Testimoni (Khusus Owner)
     (async () => {
-      const resolveSupabase = async () => {
-        for (const k of Object.keys(window)) {
-          try {
-            const val = window[k];
-            if (val && typeof val === 'object' && typeof val.from === 'function' && val.auth) return val;
-          } catch (_) {}
-        }
-        let url = window.SUPABASE_URL || window.supabaseUrl || window.CONFIG?.SUPABASE_URL || window.KENZZ_CONFIG?.supabaseUrl;
-        let key = window.SUPABASE_ANON_KEY || window.supabaseAnonKey || window.CONFIG?.SUPABASE_ANON_KEY || window.KENZZ_CONFIG?.supabaseAnonKey;
-        if ((!url || !key) && window.supabase?.createClient) {
-          try {
-            const raw = await fetch('config.js').then(r => r.text());
-            const u = raw.match(/https:\/\/[a-zA-Z0-9-]+\.supabase\.co/);
-            const k = raw.match(/eyJ[a-zA-Z0-9_-]+\.[a-zA-Z0-9_-]+\.[a-zA-Z0-9_-]+/);
-            if (u) url = u[0];
-            if (k) key = k[0];
-          } catch (_) {}
-        }
-        return (window.supabase?.createClient && url && key) ? window.supabase.createClient(url, key) : null;
-      };
-
-      const sb = await resolveSupabase();
-      if (!sb) return;
+      const cfg = window.KENZZ_CONFIG || {};
+      const sbUrl = cfg.SUPABASE_URL || "https://ityukojbzfasuynrboyo.supabase.co";
+      const sbKey = cfg.SUPABASE_ANON_KEY || "sb_publishable_r0t2vCACg-2rz5CCkIyw4A_oSRQVC1M";
+      const sb = window.supabase.createClient(sbUrl, sbKey);
 
       const form = document.getElementById('channelPostForm');
       const fileInput = document.getElementById('testiImage');

@@ -37,9 +37,16 @@ function esc(s = '') {
 function isOwner() { return profile?.role === 'owner'; }
 function isAdmin() { return profile?.role === 'admin' || isOwner(); }
 
+const PAGE_FILES = { home:'index.html', shop:'shop.html', productDetail:'product.html', upcoming:'upcoming.html', favorites:'favorites.html', cart:'cart.html', history:'history.html', profile:'profile.html', contact:'contact.html' };
 function go(id) {
+  const target = $(id);
+  if (!target) {
+    const file = PAGE_FILES[id];
+    if (file) { location.href = file; return false; }
+    return false;
+  }
   document.querySelectorAll('.view').forEach(x => x.classList.remove('active'));
-  $(id)?.classList.add('active');
+  target.classList.add('active');
   closeDrawer();
   $('mobileNav')?.classList.add('hidden');
   if (id === 'cart') renderCart();
@@ -85,37 +92,32 @@ function bind() {
     if (b) { e.preventDefault(); go(b.dataset.go); }
   });
   document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => close(b.dataset.close)));
-  $('navLogin').onclick = authOpen;
-  $('navProfile').onclick = () => session ? go('profile') : authOpen();
-  $('menuBtn').onclick = () => toggleDrawer();
-  $('drawerClose').onclick = closeDrawer;
-  $('drawerBackdrop').onclick = closeDrawer;
+  if ($('navLogin')) $('navLogin').onclick = authOpen;
+  if ($('navProfile')) $('navProfile').onclick = () => session ? go('profile') : authOpen();
+  if ($('menuBtn')) $('menuBtn').onclick = () => toggleDrawer();
+  if ($('drawerClose')) $('drawerClose').onclick = closeDrawer;
+  if ($('drawerBackdrop')) $('drawerBackdrop').onclick = closeDrawer;
   window.KENZZ_THEME?.init?.();
-
   document.querySelectorAll('[data-authmode]').forEach(b => b.onclick = () => {
     document.querySelectorAll('[data-authmode]').forEach(x => x.classList.toggle('active', x === b));
     authMode(b.dataset.authmode);
   });
-  $('authForm').onsubmit = authSubmit;
-  $('googleBtn').onclick = () => oauth('google');
-  $('githubBtn').onclick = () => oauth('github');
-  $('tiktokBtn').onclick = tiktokLogin;
-  $('productSearch').oninput = renderShop;
-  $('productSort').onchange = () => { sortMode = $('productSort').value; renderShop(); };
-  $('checkoutBtn').onclick = () => startCheckout();
-  $('confirmCheckout').onclick = confirmCheckout;
-  $('logoutBtn').onclick = logout;
-
-  ['authModal', 'checkoutModal'].forEach(id => $(id).addEventListener('click', e => {
-    if (e.target.id === id) close(id);
-  }));
+  if ($('authForm')) $('authForm').onsubmit = authSubmit;
+  if ($('googleBtn')) $('googleBtn').onclick = () => oauth('google');
+  if ($('githubBtn')) $('githubBtn').onclick = () => oauth('github');
+  if ($('tiktokBtn')) $('tiktokBtn').onclick = tiktokLogin;
+  if ($('productSearch')) $('productSearch').oninput = renderShop;
+  if ($('productSort')) $('productSort').onchange = () => { sortMode = $('productSort').value; renderShop(); };
+  if ($('checkoutBtn')) $('checkoutBtn').onclick = () => startCheckout();
+  if ($('confirmCheckout')) $('confirmCheckout').onclick = confirmCheckout;
+  if ($('logoutBtn')) $('logoutBtn').onclick = logout;
+  ['authModal', 'checkoutModal'].forEach(id => { if ($(id)) $(id).addEventListener('click', e => { if (e.target.id === id) close(id); }); });
   document.querySelectorAll('[data-history]').forEach(b => b.onclick = () => {
     historyMode = b.dataset.history;
     document.querySelectorAll('[data-history]').forEach(x => x.classList.toggle('active', x === b));
     renderHistory();
   });
 }
-
 async function authSubmit(e) {
   e.preventDefault();
   if (!sb) { toast('Isi config.js dengan Supabase URL dan anon key dulu.'); return; }
@@ -200,13 +202,21 @@ async function loadUserData() {
 }
 
 function renderAll() {
-  renderShop();
-  renderUpcoming();
-  renderHome();
+  const page = document.body.dataset.page || 'home';
+  if (page === 'home') renderHome();
+  if (page === 'shop') renderShop();
+  if (page === 'upcoming') renderUpcoming();
+  if (page === 'favorites') renderFavorites();
+  if (page === 'cart') renderCart();
+  if (page === 'profile') renderProfile();
+  if (page === 'history') renderHistory();
+  if (page === 'contact') renderContacts();
   renderCartCount();
-  renderFavorites();
-  renderProfile();
-  renderHistory();
+  if (page === 'productDetail') {
+    const id = new URLSearchParams(location.search).get('id');
+    if (id) showProductDetail(id);
+    else if ($('detailContent')) $('detailContent').innerHTML = '<div class="empty">Produk tidak ditemukan. <a href="shop.html">Kembali ke toko</a></div>';
+  }
 }
 
 function imageMarkup(p) {
@@ -320,7 +330,7 @@ function showProductDetail(id) {
 }
 
 function bindProductButtons() {
-  document.querySelectorAll('[data-detail]').forEach(b => b.onclick = () => showProductDetail(b.dataset.detail));
+  document.querySelectorAll('[data-detail]').forEach(b => b.onclick = () => { location.href = `product.html?id=${encodeURIComponent(b.dataset.detail)}`; });
   document.querySelectorAll('[data-add]').forEach(b => b.onclick = () => addCart(b.dataset.add));
   document.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => startCheckout(b.dataset.buy));
   document.querySelectorAll('[data-favorite]').forEach(b => b.onclick = () => toggleFavorite(b.dataset.favorite));
@@ -573,6 +583,7 @@ function renderHistory() {
 
 function renderProfile() {
   const logged = !!session;
+  if (!$('profileName')) return;
   $('profileName').textContent = profile?.full_name || session?.user?.email?.split('@')[0] || 'Guest';
   $('profileEmail').textContent = session?.user?.email || 'Belum login';
   $('profileRole').textContent = (profile?.role || 'visitor').toUpperCase();
@@ -592,6 +603,7 @@ function renderContacts() {
     ['Telegram', 'Customer service', C.CONTACTS?.telegram],
     ['Instagram', 'Info & promo', C.CONTACTS?.instagram]
   ];
+  if (!$('contactGrid')) return;
   $('contactGrid').innerHTML = data.map(([n, d, u]) => `<a class="contactCard" href="${esc(u || '#')}" target="_blank" rel="noopener"><span><b>${n}</b><small>${d}</small></span><strong>Hubungi ↗</strong></a>`).join('');
 }
 

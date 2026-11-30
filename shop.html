@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11111b"><title>Toko — Kenzz Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("kenzz-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="stylesheet" href="style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body data-page="shop">
+<header class="topbar"><div class="container nav">
+  <a class="logo" href="#" onclick="return UI.go('home')">✦ KENZZ<span>STORE</span></a>
+  <nav id="desktopNav"><button data-go="home">Home</button><button data-go="shop">Toko</button><button data-go="upcoming">Produk Mendatang</button><button data-go="favorites">Favorit</button><button data-go="history">Riwayat</button><button data-go="contact">Kontak</button></nav>
+  <div class="navright"><button class="iconbtn" data-go="cart" aria-label="Keranjang">🛒 <i id="cartCount">0</i></button><button class="btn outline" id="navLogin">Login</button><a class="btn outline" id="navOwnerLogin" href="owner-login.html">Login Owner</a><button class="btn main" id="navProfile">Profil</button><button class="iconbtn" id="themeToggle" type="button" aria-label="Ganti tema" title="Mode siang/malam">☀️</button><button class="iconbtn mobileMenu" id="menuBtn" aria-label="Buka menu" aria-expanded="false">☰</button></div>
+</div><div id="mobileNav" class="container mobileNav hidden"><button data-go="home">Home</button><button data-go="shop">Toko</button><button data-go="upcoming">Produk Mendatang</button><button data-go="favorites">Favorit</button><button data-go="history">Riwayat</button><button data-go="contact">Kontak</button></div></header>
+<div class="drawerBackdrop" id="drawerBackdrop"></div>
+<aside class="rightDrawer" id="rightDrawer" aria-hidden="true">
+  <div class="drawerHead"><div><small>KENZZ STORE</small><strong>Menu navigasi</strong></div><button class="iconbtn" id="drawerClose" aria-label="Tutup menu">✕</button></div>
+  <nav class="drawerLinks" aria-label="Menu utama">
+    <button data-go="home"><span>⌂</span> Beranda</button>
+    <button data-go="shop"><span>▣</span> Toko</button>
+    <button data-go="upcoming"><span>✦</span> Produk Mendatang</button>
+    <button data-go="favorites"><span>♡</span> Favorit</button>
+    <button data-go="cart"><span>🛒</span> Keranjang</button>
+    <button data-go="history"><span>◷</span> Riwayat</button>
+    <button data-go="profile"><span>♙</span> Profil</button>
+    <button data-go="contact"><span>?</span> Kontak</button>
+  </nav>
+  <div class="drawerTheme"><span>Mode tampilan</span><button id="drawerThemeToggle" class="btn main" type="button">☀️ Mode Siang</button></div>
+</aside>
+
+<main class="container"><section class="view active" id="shop"><div class="pageHead"><div><div class="eyebrow">DIGITAL COLLECTION</div><h1>Toko</h1><p>Temukan produk favoritmu.</p></div><div class="shopTools"><input id="productSearch" class="input search" placeholder="Cari produk..."><select id="productSort" class="input sortSelect"><option value="newest">Terbaru</option><option value="price-low">Harga terendah</option><option value="price-high">Harga tertinggi</option><option value="name">Nama A–Z</option></select></div></div><div id="productGrid" class="productGrid"></div></section></main>
+<footer class="footer"><div class="container footrow"><b>✦ KENZZ STORE</b><span>yang asli ada badaknya</span><span>© 2026 Kenzz Store. All rights reserved.</span><button class="textbtn" data-go="contact">Bantuan</button></div></footer>
+
+
+<div class="modalWrap hidden" id="authModal"><div class="modal"><div class="modalTop"><div><div class="eyebrow">WELCOME BACK</div><h2 id="authHeading">Masuk akun</h2></div><button class="close" data-close="authModal">×</button></div><div class="authSwitch"><button class="tab active" data-authmode="login">Login</button><button class="tab" data-authmode="register">Register</button></div><form id="authForm" class="form"><label class="label">Nama (untuk register)</label><input class="input" id="authName" placeholder="Nama kamu"><label class="label">Email</label><input class="input" id="authEmail" type="email" required placeholder="nama@email.com"><label class="label">Password</label><input class="input" id="authPassword" type="password" required minlength="6" placeholder="Minimal 6 karakter"><button class="btn main full" id="authSubmit">Masuk</button></form><div class="dividerText">atau lanjutkan dengan</div><div class="oauth"><button class="btn outline" id="googleBtn">Google</button><button class="btn outline" id="githubBtn">GitHub</button><button class="btn outline" id="tiktokBtn">TikTok</button></div><p class="hint">OAuth harus diaktifkan pada dashboard provider dan Supabase. TikTok memerlukan OAuth backend khusus.</p></div></div>
+<div class="modalWrap hidden" id="checkoutModal"><div class="modal"><div class="modalTop"><div><div class="eyebrow">MANUAL ORDER</div><h2>Konfirmasi pesanan</h2></div><button class="close" data-close="checkoutModal">×</button></div><div id="checkoutSummary"></div><label class="label" for="customerName">Nama pembeli</label><input class="input" id="customerName" required maxlength="100" placeholder="Nama kamu"><label class="label" for="customerPhone">Nomor WhatsApp kamu</label><input class="input" id="customerPhone" type="tel" required placeholder="08xxxxxxxxxx"><label class="label" for="deliveryEmail">Email penerima produk digital</label><input class="input" id="deliveryEmail" type="email" required placeholder="email untuk pengiriman"><p class="hint">Setelah menekan tombol, WhatsApp Owner akan terbuka dengan rincian pesanan. Pembayaran dan konfirmasi dilakukan manual bersama Owner. Jangan kirim password akun pribadi.</p><div class="paymentMethods"><b>Pembayaran manual</b><p class="muted">Owner akan mengirim instruksi pembayaran melalui WhatsApp. Metode dapat berupa QRIS, DANA, GoPay, atau transfer bank.</p></div><button class="btn main full" id="confirmCheckout">Kirim pesanan ke WhatsApp Owner</button></div></div>
+<div class="toast" id="toast"></div>
+<script src="config.js"></script><script src="theme.js"></script><script src="app.js"></script>
+
+<script src="config.js"></script><script src="theme.js"></script><script src="app.js"></script>
+</body></html>

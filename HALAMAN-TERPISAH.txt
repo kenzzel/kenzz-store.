@@ -1,0 +1,29 @@
+KENZZ STORE — VERSI HALAMAN TERPISAH
+====================================
+
+Halaman publik sekarang dipisah menjadi file HTML masing-masing:
+- index.html       : Beranda
+- shop.html        : Toko / katalog
+- product.html     : Detail produk (membaca ?id= dari URL)
+- upcoming.html    : Produk mendatang
+- favorites.html   : Favorit
+- cart.html        : Keranjang
+- history.html     : Riwayat pesanan
+- profile.html     : Profil member
+- contact.html     : Kontak
+
+File owner.html, admin.html, dan owner-login.html tetap dipisah seperti sebelumnya.
+
+FILE BERSAMA
+- app.js           : logika aplikasi, login, katalog, keranjang, checkout
+- style.css        : tampilan dan tema
+- theme.js         : mode siang/malam
+- config.js        : konfigurasi Supabase
+
+PENTING
+1. Upload seluruh isi folder ini ke root project Vercel/GitHub (jangan hanya index.html).
+2. Pastikan semua file HTML, JS, CSS, dan SQL berada pada struktur folder yang sama seperti ZIP.
+3. Jangan menghapus file SQL patch yang sudah dipakai.
+4. URL detail produk akan berbentuk product.html?id=ID_PRODUK.
+5. Perubahan ini memisahkan halaman secara fisik, tetapi masih memakai app.js, Supabase, CSS, dan autentikasi bersama.
+6. Sebelum deploy, pertahankan config.js milik project yang berisi konfigurasi Supabase lu.

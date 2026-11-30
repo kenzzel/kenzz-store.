@@ -184,7 +184,7 @@
     color:var(--kz-text-muted);
   }
 
-  /* Bilah Bawah Read-Only (Terkunci untuk Non-Owner) */
+  /* Bilah Bawah Read-Only */
   .ch-lock-bar{
     margin-top:1.35rem;
     padding:.95rem 1.2rem;
@@ -322,26 +322,56 @@
     const lightboxImg = document.getElementById('lightboxImg');
     lightbox.addEventListener('click', () => lightbox.classList.add('hidden'));
 
-    // 2. Inisialisasi Supabase Client
-    const sbUrl = window.SUPABASE_URL || window.CONFIG?.SUPABASE_URL || window.KENZZ_CONFIG?.supabaseUrl;
-    const sbKey = window.SUPABASE_ANON_KEY || window.CONFIG?.SUPABASE_ANON_KEY || window.KENZZ_CONFIG?.supabaseAnonKey;
-    const sb = window.sb || window.supabaseClient || (window.supabase && sbUrl && sbKey ? window.supabase.createClient(sbUrl, sbKey) : null);
+    // 2. Deteksi Otomatis Koneksi Supabase dari config.js
+    const resolveSupabase = async () => {
+      for (const k of Object.keys(window)) {
+        try {
+          const val = window[k];
+          if (val && typeof val === 'object' && typeof val.from === 'function' && val.auth) return val;
+        } catch (_) {}
+      }
+
+      let url = window.SUPABASE_URL || window.supabaseUrl || window.CONFIG?.SUPABASE_URL || window.CONFIG?.supabaseUrl || window.KENZZ_CONFIG?.supabaseUrl;
+      let key = window.SUPABASE_ANON_KEY || window.supabaseAnonKey || window.SUPABASE_KEY || window.CONFIG?.SUPABASE_ANON_KEY || window.CONFIG?.supabaseAnonKey || window.KENZZ_CONFIG?.supabaseAnonKey;
+
+      if ((!url || !key) && window.supabase?.createClient) {
+        try {
+          const raw = await fetch('config.js').then(r => r.text());
+          const urlMatch = raw.match(/https:\/\/[a-zA-Z0-9-]+\.supabase\.co/);
+          const keyMatch = raw.match(/eyJ[a-zA-Z0-9_-]+\.[a-zA-Z0-9_-]+\.[a-zA-Z0-9_-]+/);
+          if (urlMatch) url = urlMatch[0];
+          if (keyMatch) key = keyMatch[0];
+        } catch (_) {}
+      }
+
+      if (window.supabase?.createClient && url && key) {
+        return window.supabase.createClient(url, key);
+      }
+      return null;
+    };
 
     const feedEl = document.getElementById('channelFeed');
     const counterEl = document.getElementById('postCounter');
     const ownerShortcut = document.getElementById('ownerPostShortcut');
 
+    const sb = await resolveSupabase();
     if (!sb) {
-      feedEl.innerHTML = '<div class="panel" style="border:2px solid var(--kz-card-border);">Konfigurasi Supabase belum terhubung.</div>';
+      feedEl.innerHTML = '<div class="panel" style="border:2px solid var(--kz-card-border);">Konfigurasi Supabase belum terhubung. Pastikan file <b>config.js</b> berada di folder yang sama.</div>';
       return;
     }
 
-    // 3. Cek apakah pengunjung yang membuka adalah OWNER (untuk tampilkan pintasan kelola)
+    // 3. Cek apakah pengunjung yang membuka adalah OWNER
     try {
       const { data: { session } } = await sb.auth.getSession();
       if (session?.user) {
+        let role = null;
         const { data: prof } = await sb.from('profiles').select('role').eq('id', session.user.id).maybeSingle();
-        if (prof && String(prof.role).toLowerCase() === 'owner') {
+        role = prof?.role;
+        if (!role) {
+          const { data: usr } = await sb.from('users').select('role').eq('id', session.user.id).maybeSingle();
+          role = usr?.role;
+        }
+        if (role && String(role).toLowerCase() === 'owner') {
           ownerShortcut.classList.remove('hidden');
         }
       }

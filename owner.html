@@ -9,8 +9,8 @@
    <label class="label" for="productImage">Foto produk</label><input class="input" id="productImage" type="file" accept="image/*">
    <div id="imagePreview" style="margin-top:10px;min-height:100px;border:2px dashed #171717;padding:8px;display:grid;place-items:center;background:#fff"><span class="muted">Preview foto produk</span></div>
    <label class="label" for="productName">Nama produk</label><input class="input" id="productName" required maxlength="120" placeholder="Contoh: Premium Account 1 Bulan">
-   <label class="label" for="productPrice">Harga produk (Rp)</label><input class="input" id="productPrice" type="number" min="1" step="1" required placeholder="15000">
-   <label class="label" for="productCategory">Kategori</label><select class="input" id="productCategory"><option value="digital">Digital</option><option value="app">Aplikasi</option><option value="other">Lainnya</option></select>
+   <label class="label" for="productPrice">Harga dasar / cadangan (Rp)</label><input class="input" id="productPrice" type="number" min="1" step="1" required placeholder="15000">
+   <label class="label" for="productOptions">Pilihan harga & durasi</label><textarea class="input" id="productOptions" rows="5" placeholder="1 Bulan | 15000&#10;3 Bulan | 35000"></textarea><small class="hint">Satu pilihan per baris dengan format: Nama pilihan | Harga. Jika dikosongkan, harga dasar dipakai sebagai satu pilihan.</small>
   </div>
   <div>
    <label class="label" for="productDescription">Deskripsi produk</label><textarea class="input" id="productDescription" rows="5" maxlength="2000" placeholder="Jelaskan detail dan manfaat produk..."></textarea>

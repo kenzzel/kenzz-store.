@@ -278,7 +278,7 @@ function showProductDetail(id) {
   const upcoming = isUpcoming(p);
   const fav = favorites.includes(p.id);
   const opts = priceOptions(p);
-  const choices = opts.map((o, i) => `<label class="priceChoice"><input type="radio" name="productPriceChoice" value="${i}" ${i === 0 ? 'checked' : ''}><span><b>${esc(o.label)}</b><strong>${money(o.price)}</strong></span></label>`).join('');
+  const choices = opts.map((o, i) => `<button type="button" class="priceChoice${i === 0 ? ' is-selected' : ''}" data-price-index="${i}" aria-pressed="${i === 0 ? 'true' : 'false'}"><span class="priceChoiceMain"><span class="priceChoiceText"><b>${esc(o.label)}</b></span><strong>${money(o.price)}</strong><span class="priceCheck" aria-hidden="true">✓</span></span></button>`).join('');
 
   $('detailContent').innerHTML = `<button class="btn outline" data-go="${upcoming ? 'upcoming' : 'shop'}">← Kembali ke produk</button>
     <div class="productDetail panel">
@@ -305,8 +305,15 @@ function showProductDetail(id) {
 
   go('productDetail');
   bindProductButtons();
-  document.querySelectorAll('[name="productPriceChoice"]').forEach(r => r.onchange = () => {
-    const o = opts[Number(r.value)];
+  document.querySelectorAll('[data-price-index]').forEach(button => button.onclick = () => {
+    const index = Number(button.dataset.priceIndex);
+    const o = opts[index];
+    if (!o) return;
+    detailEl.querySelectorAll('[data-price-index]').forEach(item => {
+      const selected = item === button;
+      item.classList.toggle('is-selected', selected);
+      item.setAttribute('aria-pressed', selected ? 'true' : 'false');
+    });
     detailEl.dataset.selectedPrice = String(o.price);
     detailEl.dataset.selectedLabel = o.label;
   });

@@ -9,15 +9,37 @@ function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt
 function moneyHTML(n){return `<span class="price">${money(n)}</span>`}
 function isOwner(){return profile?.role==='owner'}
 function isAdmin(){return profile?.role==='admin'||isOwner()}
-function go(id){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));$(id)?.classList.add('active');$('mobileNav').classList.add('hidden');if(id==='cart')renderCart();if(id==='favorites')renderFavorites();if(id==='upcoming')renderUpcoming();if(id==='profile')renderProfile();if(id==='history')renderHistory();window.scrollTo({top:0,behavior:'smooth'});return false}
+function go(id){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));$(id)?.classList.add('active');closeDrawer();$('mobileNav')?.classList.add('hidden');if(id==='cart')renderCart();if(id==='favorites')renderFavorites();if(id==='upcoming')renderUpcoming();if(id==='profile')renderProfile();if(id==='history')renderHistory();window.scrollTo({top:0,behavior:'smooth'});return false}
 window.UI={go};
 function open(id){$(id).classList.remove('hidden')}function close(id){$(id).classList.add('hidden')}
+function toggleDrawer(force){
+ const drawer=$('rightDrawer'), openNow=typeof force==='boolean'?force:!drawer.classList.contains('open');
+ drawer.classList.toggle('open',openNow);$('drawerBackdrop').classList.toggle('show',openNow);
+ drawer.setAttribute('aria-hidden',String(!openNow));$('menuBtn').setAttribute('aria-expanded',String(openNow));
+ document.body.classList.toggle('drawer-open',openNow);
+}
+function closeDrawer(){if($('rightDrawer')?.classList.contains('open'))toggleDrawer(false)}
+function setTheme(theme){
+ const light=theme==='light';document.documentElement.dataset.theme=light?'light':'dark';
+ try{localStorage.setItem('kenzz-theme',light?'light':'dark')}catch(e){}
+ const label=light?'🌙 Mode Malam':'☀️ Mode Siang';
+ if($('themeToggle'))$('themeToggle').textContent=light?'🌙':'☀️';
+ if($('drawerThemeToggle'))$('drawerThemeToggle').textContent=label;
+}
+function toggleTheme(){setTheme(document.documentElement.dataset.theme==='light'?'dark':'light')}
+function initTheme(){let saved='dark';try{saved=localStorage.getItem('kenzz-theme')||'dark'}catch(e){}setTheme(saved)}
+
 function authOpen(){open('authModal')}function authMode(mode){$('authHeading').textContent=mode==='login'?'Masuk akun':'Buat akun';$('authSubmit').textContent=mode==='login'?'Masuk':'Daftar akun';$('authName').parentElement.querySelector('label').style.display=mode==='login'?'none':'block';$('authName').style.display=mode==='login'?'none':'block';$('authModal').dataset.mode=mode}
 function bind(){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();go(b.dataset.go)}});
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>close(b.dataset.close)));
 $('navLogin').onclick=authOpen;$('navProfile').onclick=()=>session?go('profile'):authOpen();
-$('menuBtn').onclick=()=>$('mobileNav').classList.toggle('hidden');
+$('menuBtn').onclick=()=>toggleDrawer();
+$('drawerClose').onclick=closeDrawer;
+$('drawerBackdrop').onclick=closeDrawer;
+$('themeToggle').onclick=toggleTheme;
+$('drawerThemeToggle').onclick=toggleTheme;
+initTheme();
 document.querySelectorAll('[data-authmode]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-authmode]').forEach(x=>x.classList.toggle('active',x===b));authMode(b.dataset.authmode)});
 $('authForm').onsubmit=authSubmit;$('googleBtn').onclick=()=>oauth('google');$('githubBtn').onclick=()=>oauth('github');$('tiktokBtn').onclick=tiktokLogin;
 $('productSearch').oninput=renderShop;$('productSort').onchange=()=>{sortMode=$('productSort').value;renderShop()};

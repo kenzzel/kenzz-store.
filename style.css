@@ -179,3 +179,39 @@ a.linkCard{text-decoration:none;color:inherit}
 .upcoming-product .productImage{position:relative}
 .upcoming-ribbon{position:absolute;top:12px;left:12px;background:#ffe66d;color:#171717;border:2px solid #171717;box-shadow:3px 3px 0 #171717;padding:7px 10px;font-size:12px;font-weight:900;letter-spacing:.06em;transform:rotate(-3deg)}
 .upcoming-product .btn:disabled{opacity:1;background:#eee;color:#555;cursor:not-allowed;border:2px solid #171717}
+
+
+/* Right-side navigation drawer */
+.drawerBackdrop{position:fixed;inset:0;background:#0009;z-index:30;opacity:0;visibility:hidden;transition:.22s}
+.drawerBackdrop.show{opacity:1;visibility:visible}
+.rightDrawer{position:fixed;z-index:31;right:0;top:0;height:100dvh;width:min(360px,88vw);padding:22px;background:var(--panel);border-left:3px solid #171717;box-shadow:-8px 0 0 #171717;transform:translateX(110%);transition:transform .25s ease;display:flex;flex-direction:column;gap:20px;overflow:auto}
+.rightDrawer.open{transform:translateX(0)}
+.drawerHead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:2px solid var(--line)}
+.drawerHead small{display:block;font-size:10px;letter-spacing:2px;font-weight:900;color:var(--pink)}
+.drawerHead strong{display:block;font:700 20px "Space Grotesk"}
+.drawerLinks{display:grid;gap:9px}
+.drawerLinks button{display:flex;align-items:center;gap:13px;width:100%;padding:13px 14px;text-align:left;border:2px solid #171717;border-radius:0;background:var(--panel2);color:var(--text);font-weight:900;box-shadow:4px 4px 0 #171717}
+.drawerLinks button span{display:grid;place-items:center;width:27px;height:27px;background:#ffe45e;color:#171717;border:2px solid #171717}
+.drawerLinks button:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #171717}
+.drawerTheme{margin-top:auto;padding-top:16px;border-top:2px dashed var(--line);display:grid;gap:10px;font-weight:900}
+.drawerTheme .btn{border:2px solid #171717;border-radius:0;box-shadow:4px 4px 0 #171717}
+@media(min-width:761px){.rightDrawer{width:380px}.mobileMenu{display:inline-flex}}
+
+/* Day mode — keeps the same bold Neo Brutalist shapes and outlines */
+:root[data-theme="light"]{--bg:#fff8dc;--panel:#fffdf3;--panel2:#fff0a8;--text:#171717;--muted:#5d584b;--line:#17171755;--pink:#e64b9b;--pink2:#c72e7e;--violet:#6652d8;--green:#287c58}
+:root[data-theme="light"] body{background:#fff8dc;color:#171717}
+:root[data-theme="light"] body:before{opacity:.35;background-image:radial-gradient(2px 2px at 12% 18%,#171717 98%,transparent),radial-gradient(2px 2px at 72% 32%,#f1c900 98%,transparent),radial-gradient(2px 2px at 42% 78%,#16b8c4 98%,transparent);background-size:180px 180px,230px 230px,270px 270px}
+:root[data-theme="light"] .topbar{background:#fff8dfee;border-bottom:3px solid #171717}
+:root[data-theme="light"] .logo{color:#171717}
+:root[data-theme="light"] nav button,:root[data-theme="light"] .textbtn{color:#171717}
+:root[data-theme="light"] .outline{background:#fffdf3;border:2px solid #171717;color:#171717;box-shadow:3px 3px 0 #171717}
+:root[data-theme="light"] .soft{background:#fff0a8;color:#171717;border:2px solid #171717}
+:root[data-theme="light"] .iconbtn{background:#ffe45e;border:2px solid #171717;color:#171717;box-shadow:3px 3px 0 #171717}
+:root[data-theme="light"] .main{background:#ffe45e;color:#171717;border:2px solid #171717;box-shadow:4px 4px 0 #171717}
+:root[data-theme="light"] .panel,:root[data-theme="light"] .product,:root[data-theme="light"] .promo,:root[data-theme="light"] .hero,:root[data-theme="light"] .linkCard{background:#fffdf3;color:#171717;border:2px solid #171717;box-shadow:5px 5px 0 #171717}
+:root[data-theme="light"] .input,:root[data-theme="light"] input,:root[data-theme="light"] select,:root[data-theme="light"] textarea{background:#fff;color:#171717;border:2px solid #171717}
+:root[data-theme="light"] .muted,:root[data-theme="light"] .hero p,:root[data-theme="light"] .pageHead p,:root[data-theme="light"] .promo p{color:#5d584b}
+:root[data-theme="light"] .rightDrawer{background:#fff8dc;color:#171717}
+:root[data-theme="light"] .drawerLinks button{background:#fffdf3;color:#171717}
+:root[data-theme="light"] .footer{background:#fff0a8;color:#171717;border-top:3px solid #171717}
+:root[data-theme="light"] .toast{border-color:#171717}

@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#fff8dc"><title>Kenzz Store </title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("kenzz-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script><link rel="stylesheet" href="style.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -64,4 +64,4 @@
 <div class="modalWrap hidden" id="checkoutModal"><div class="modal"><div class="modalTop"><div><div class="eyebrow">MANUAL ORDER</div><h2>Konfirmasi pesanan</h2></div><button class="close" data-close="checkoutModal">×</button></div><div id="checkoutSummary"></div><label class="label" for="customerName">Nama pembeli</label><input class="input" id="customerName" required maxlength="100" placeholder="Nama kamu"><label class="label" for="customerPhone">Nomor WhatsApp kamu</label><input class="input" id="customerPhone" type="tel" required placeholder="08xxxxxxxxxx"><label class="label" for="deliveryEmail">Email penerima produk digital</label><input class="input" id="deliveryEmail" type="email" required placeholder="email untuk pengiriman"><p class="hint">Setelah menekan tombol, WhatsApp Owner akan terbuka dengan rincian pesanan. Pembayaran dan konfirmasi dilakukan manual bersama Owner. Jangan kirim password akun pribadi.</p><div class="paymentMethods"><b>Pembayaran manual</b><p class="muted">Owner akan mengirim instruksi pembayaran melalui WhatsApp. Metode dapat berupa QRIS, DANA, GoPay, atau transfer bank.</p></div><button class="btn main full" id="confirmCheckout">Kirim pesanan ke WhatsApp Owner</button></div></div>
 <div class="toast" id="toast"></div>
 <script src="config.js"></script><script src="app.js"></script>
-</body></html>
+<script src="theme.js"></script></body></html>

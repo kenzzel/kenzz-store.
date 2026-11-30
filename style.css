@@ -268,3 +268,60 @@ a.linkCard{text-decoration:none;color:inherit}
 
 /* Product price/duration choices */
 .priceChoices{display:grid;gap:10px;margin:12px 0 18px}.priceChoice{display:block;cursor:pointer}.priceChoice input{position:absolute;opacity:0;pointer-events:none}.priceChoice span{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border:2px solid var(--ink,#171717);background:var(--card,#fff);box-shadow:4px 4px 0 var(--ink,#171717);transition:transform .15s,box-shadow .15s}.priceChoice input:checked+span{background:var(--accent,#ffe66d);transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink,#171717)}.priceChoice strong{white-space:nowrap}.priceChoice b{font-weight:800}
+
+/* =========================================================
+   GLOBAL THEME FIX — consistent, readable day/night palettes
+   ========================================================= */
+:root{color-scheme:dark;--bg:#11111b;--panel:#202033;--panel2:#292943;--text:#f7f4ff;--muted:#c2bfd2;--line:#ffffff35;--surface:#202033;--card:#202033;--ink:#080812;--accent:#ffe45e;--field:#171727;--field-text:#fff;--link:#c5baff}
+:root[data-theme="light"]{color-scheme:light;--bg:#fff8dc;--panel:#fffdf3;--panel2:#fff0a8;--text:#171717;--muted:#5d584b;--line:#17171755;--surface:#fffdf3;--card:#fffdf3;--ink:#171717;--accent:#ffe45e;--field:#fff;--field-text:#171717;--link:#5944bd}
+html{background:var(--bg);color:var(--text)}
+body{background:var(--bg)!important;color:var(--text)!important;transition:background-color .18s,color .18s}
+body:before{pointer-events:none}
+:root[data-theme="dark"] body:before{opacity:.18}
+:root[data-theme="light"] body{background:radial-gradient(ellipse at 12% 0%,#f4d6e9 0,transparent 36%),radial-gradient(ellipse at 95% 30%,#ddd7ff 0,transparent 38%),linear-gradient(145deg,#fff8dc,#fffdf3 60%,#f7f0d9)!important}
+:root[data-theme="light"] body:before{opacity:.24}
+.topbar{background:color-mix(in srgb,var(--bg) 90%,transparent)!important;border-color:var(--line)!important}
+.logo,:root[data-theme="dark"] .logo{color:var(--text)!important}
+nav a,nav button,.textbtn{color:var(--text)!important}
+nav a{text-decoration:none}
+.panel,.product,.promo,.hero,.linkCard,.contactCard,.stat,.modal,.adminRow,.ownerUserRow,.profileCard,.balanceBox,.paymentMethods,.rightDrawer,.detailImage,.priceChoice span{background:var(--panel)!important;color:var(--text)!important;border-color:var(--line)!important}
+.product,.panel,.linkCard,.contactCard,.stat,.modal,.priceChoice span{box-shadow:0 4px 16px #00000012}
+:root[data-theme="dark"] .panel,:root[data-theme="dark"] .product,:root[data-theme="dark"] .linkCard,:root[data-theme="dark"] .contactCard,:root[data-theme="dark"] .stat,:root[data-theme="dark"] .modal{box-shadow:0 5px 20px #0003}
+:root[data-theme="light"] .panel,:root[data-theme="light"] .product,:root[data-theme="light"] .linkCard,:root[data-theme="light"] .contactCard,:root[data-theme="light"] .stat,:root[data-theme="light"] .modal{box-shadow:4px 4px 0 #17171722}
+/* Force readable text in every nested component, including generated content */
+:root[data-theme="dark"] body,:root[data-theme="dark"] body :is(h1,h2,h3,h4,h5,h6,p,span,small,strong,b,label,li,td,th,summary,legend){color:inherit}
+:root[data-theme="light"] body,:root[data-theme="light"] body :is(h1,h2,h3,h4,h5,h6,p,span,small,strong,b,label,li,td,th,summary,legend){color:inherit}
+:root[data-theme="dark"] .muted,:root[data-theme="dark"] .hint,:root[data-theme="dark"] .label,:root[data-theme="dark"] .sumline,:root[data-theme="dark"] .detailDescription{color:var(--muted)!important}
+:root[data-theme="light"] .muted,:root[data-theme="light"] .hint,:root[data-theme="light"] .label,:root[data-theme="light"] .sumline,:root[data-theme="light"] .detailDescription{color:var(--muted)!important}
+:root[data-theme="dark"] .price,:root[data-theme="dark"] .balance,:root[data-theme="dark"] .balanceBox b,:root[data-theme="dark"] .stat b,:root[data-theme="dark"] .linkCard strong{color:#ffe45e!important}
+:root[data-theme="light"] .price,:root[data-theme="light"] .balance,:root[data-theme="light"] .balanceBox b,:root[data-theme="light"] .stat b,:root[data-theme="light"] .linkCard strong{color:#9a2869!important}
+.input,input:not([type="checkbox"]):not([type="radio"]),select,textarea{background:var(--field)!important;color:var(--field-text)!important;border:1.5px solid var(--line)!important}
+input::placeholder,textarea::placeholder{color:var(--muted)!important;opacity:.85}
+select option{background:var(--panel);color:var(--text)}
+:root[data-theme="light"] .chip,:root[data-theme="light"] .tab,:root[data-theme="light"] .amount,:root[data-theme="light"] .mobileNav button,:root[data-theme="light"] .drawerLinks button{background:var(--panel2)!important;color:var(--text)!important;border-color:var(--line)!important}
+:root[data-theme="dark"] .chip,:root[data-theme="dark"] .tab,:root[data-theme="dark"] .amount,:root[data-theme="dark"] .mobileNav button,:root[data-theme="dark"] .drawerLinks button{background:var(--panel2)!important;color:var(--text)!important;border-color:var(--line)!important}
+.chip.active,.tab.active,.amount.active{background:var(--accent)!important;color:#171717!important;border-color:var(--accent)!important}
+.btn.main,.smallbtn{background:var(--accent)!important;color:#171717!important;border:1.5px solid var(--ink)!important}
+.btn.outline,.btn.soft,.iconbtn{background:var(--panel2)!important;color:var(--text)!important;border:1.5px solid var(--line)!important}
+.tag,.role{background:var(--panel2)!important;color:var(--text)!important;border-color:var(--line)!important}
+.productImage{background:var(--panel2)!important}
+.footer{background:var(--panel)!important;color:var(--muted)!important;border-color:var(--line)!important}
+.modalWrap{background:#000a!important}
+.close{color:var(--text)!important}
+.toast{color:#fff!important}
+.toast *{color:inherit!important}
+.divider,.dividerText,.tabs{border-color:var(--line)!important}
+:root[data-theme="light"] .rightDrawer{background:#fff8dc!important;color:#171717!important}
+:root[data-theme="dark"] .rightDrawer{background:#171727!important;color:#f7f4ff!important}
+/* Owner/admin dashboard generated rows and controls */
+.adminRow,.ownerUserRow{border-bottom:1px solid var(--line)!important}
+.ownerUserMeta small,.ownerUserActions small{color:var(--muted)!important}
+.ownerRoleSelect{min-width:120px}
+:root[data-theme="light"] .priceChoice span{background:#fffdf3!important;color:#171717!important;border-color:#171717!important}
+:root[data-theme="dark"] .priceChoice span{background:#292943!important;color:#f7f4ff!important;border-color:#77739a!important}
+.priceChoice input:checked+span{background:var(--accent)!important;color:#171717!important}
+.globalThemeToggle{position:fixed;right:16px;bottom:16px;z-index:30;border:2px solid var(--ink);background:var(--accent);color:#171717;padding:11px 15px;font-weight:800;box-shadow:4px 4px 0 var(--ink);cursor:pointer}
+:root[data-theme="light"] .eyebrow{color:#a12c70}
+:root[data-theme="dark"] .eyebrow{color:#ff9dce}
+:root[data-theme="light"] .hero h1 span{background:linear-gradient(90deg,#b52d79,#5944bd);background-clip:text;color:transparent}
+@media(max-width:680px){.globalThemeToggle{right:12px;bottom:12px;padding:10px 12px;font-size:12px}.nav{gap:8px}.navright{gap:6px;flex-wrap:wrap}}

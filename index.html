@@ -112,6 +112,65 @@
     to { clip-path: inset(0 0% 0 0); }
   }
 
+  /* === HEADER RINGKAS & MENU DRAWER === */
+  #menuBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .kz-drawer-cart-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .kz-drawer-cart-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .kz-drawer-badge {
+    font-style: normal;
+    font-size: 0.75rem;
+    font-weight: 700;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(56, 178, 135, 0.2);
+    color: #5eead4;
+  }
+
+  [data-theme="light"] .kz-drawer-badge {
+    background: rgba(16, 185, 129, 0.16);
+    color: #047857;
+  }
+
+  .drawerAccount {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding-top: 0.85rem;
+    margin-top: 0.35rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  [data-theme="light"] .drawerAccount {
+    border-top-color: rgba(17, 17, 27, 0.1);
+  }
+
+  .drawerAccount .btn {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+
   /* === UPGRADE TAMPILAN MENU BERANDA === */
   :root {
     --kz-card-bg: rgba(255, 255, 255, 0.035);
@@ -400,25 +459,66 @@
   }
 </style>
 
-<header class="topbar"><div class="container nav">
-  <a class="logo" href="#" onclick="return UI.go('home')">✦ KENZZ<span>STORE</span></a>
-  <nav id="desktopNav"><button class="active" data-go="home">Beranda</button><button data-go="shop">Toko</button><button data-go="upcoming">Produk Mendatang</button><button data-go="favorites">Favorit</button><button data-go="history">Riwayat</button><button data-go="contact">Kontak</button></nav>
-  <div class="navright"><button class="iconbtn" data-go="cart" aria-label="Keranjang">🛒 <i id="cartCount">0</i></button><button class="btn outline" id="navLogin">Login</button><a class="btn outline" id="navOwnerLogin" href="owner-login.html">Login Owner</a><button class="btn main" id="navProfile">Profil</button><button class="iconbtn" id="themeToggle" type="button" aria-label="Ganti tema" title="Mode siang/malam">☀️</button><button class="iconbtn mobileMenu" id="menuBtn" aria-label="Buka menu" aria-expanded="false">☰</button></div>
-</div><div id="mobileNav" class="container mobileNav hidden"><button data-go="home">Beranda</button><button data-go="shop">Toko</button><button data-go="upcoming">Produk Mendatang</button><button data-go="favorites">Favorit</button><button data-go="history">Riwayat</button><button data-go="contact">Kontak</button></div></header>
+<header class="topbar">
+  <div class="container nav">
+    <a class="logo" href="#" onclick="return UI.go('home')">✦ KENZZ<span>STORE</span></a>
+    <nav id="desktopNav">
+      <button class="active" data-go="home">Beranda</button>
+      <button data-go="shop">Toko</button>
+      <button data-go="upcoming">Produk Mendatang</button>
+      <button data-go="favorites">Favorit</button>
+      <button data-go="history">Riwayat</button>
+      <button data-go="contact">Kontak</button>
+    </nav>
+    <div class="navright">
+      <button class="iconbtn" id="themeToggle" type="button" aria-label="Ganti tema" title="Mode siang/malam">☀️</button>
+      <button class="iconbtn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+  <div id="mobileNav" class="container mobileNav hidden">
+    <button data-go="home">Beranda</button>
+    <button data-go="shop">Toko</button>
+    <button data-go="upcoming">Produk Mendatang</button>
+    <button data-go="favorites">Favorit</button>
+    <button data-go="history">Riwayat</button>
+    <button data-go="contact">Kontak</button>
+  </div>
+</header>
+
 <div class="drawerBackdrop" id="drawerBackdrop"></div>
 <aside class="rightDrawer" id="rightDrawer" aria-hidden="true">
-  <div class="drawerHead"><div><small>KENZZ STORE</small><strong>Menu navigasi</strong></div><button class="iconbtn" id="drawerClose" aria-label="Tutup menu">✕</button></div>
+  <div class="drawerHead">
+    <div>
+      <small>KENZZ STORE</small>
+      <strong>Menu navigasi</strong>
+    </div>
+    <button class="iconbtn" id="drawerClose" type="button" aria-label="Tutup menu">✕</button>
+  </div>
+
   <nav class="drawerLinks" aria-label="Menu utama">
     <button data-go="home"><span>⌂</span> Beranda</button>
     <button data-go="shop"><span>▣</span> Toko</button>
     <button data-go="upcoming"><span>✦</span> Produk Mendatang</button>
     <button data-go="favorites"><span>♡</span> Favorit</button>
-    <button data-go="cart"><span>🛒</span> Keranjang</button>
+    <button class="kz-drawer-cart-btn" data-go="cart" aria-label="Keranjang">
+      <span class="kz-drawer-cart-left"><span>🛒</span> Keranjang</span>
+      <i class="kz-drawer-badge" id="cartCount">0</i>
+    </button>
     <button data-go="history"><span>◷</span> Riwayat</button>
-    <button data-go="profile"><span>♙</span> Profil</button>
     <button data-go="contact"><span>?</span> Kontak</button>
   </nav>
-  <div class="drawerTheme"><span>Mode tampilan</span><button id="drawerThemeToggle" class="btn main" type="button">☀️ Mode Siang</button></div>
+
+  <!-- TOMBOL AKUN & KERANJANG DIPINDAHKAN KE SINI -->
+  <div class="drawerAccount">
+    <button class="btn main" id="navProfile" type="button">♙ Profil</button>
+    <button class="btn main" id="navLogin" type="button">Login</button>
+    <a class="btn outline" id="navOwnerLogin" href="owner-login.html">Login Owner</a>
+  </div>
+
+  <div class="drawerTheme">
+    <span>Mode tampilan</span>
+    <button id="drawerThemeToggle" class="btn main" type="button">☀️ Mode Siang</button>
+  </div>
 </aside>
 
 <main class="container">

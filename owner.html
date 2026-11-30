@@ -1,49 +1,552 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11111b">
-<title>Owner Panel — Kenzz Store</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("kenzz-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script><link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d0b14">
+<title>Owner Command Center — Kenzz Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("kenzz-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="stylesheet" href="style.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script>
 <style>
-  html{scroll-behavior:smooth}
-  :root{--kz-card-border:rgba(255,255,255,.24)}
-  [data-theme="light"]{--kz-card-border:rgba(17,17,27,.24)}
-  .topbar{border-bottom:2px solid var(--kz-card-border)!important}
-  .panel,.stat,.input,.imagePreviewBox{border:2px solid var(--kz-card-border)!important}
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* === TEMA EKSKLUSIF OWNER: ROYAL GOLD & OBSIDIAN === */
+  :root {
+    --own-bg-glow: radial-gradient(circle at 12% 0%, rgba(245, 158, 11, 0.16), transparent 42%),
+                   radial-gradient(circle at 88% 8%, rgba(168, 85, 247, 0.14), transparent 45%);
+    --own-surface: rgba(20, 17, 30, 0.86);
+    --own-surface-soft: rgba(255, 255, 255, 0.03);
+    --own-gold: #f59e0b;
+    --own-gold-light: #fcd34d;
+    --own-gold-border: rgba(245, 158, 11, 0.48);
+    --own-gold-border-strong: rgba(245, 158, 11, 0.85);
+    --own-gold-glow: 0 18px 45px rgba(245, 158, 11, 0.12);
+    --own-text-muted: rgba(255, 255, 255, 0.72);
+  }
+
+  [data-theme="light"] {
+    --own-bg-glow: radial-gradient(circle at 12% 0%, rgba(217, 119, 6, 0.13), transparent 45%),
+                   radial-gradient(circle at 88% 8%, rgba(124, 58, 237, 0.09), transparent 45%);
+    --own-surface: rgba(255, 253, 247, 0.94);
+    --own-surface-soft: rgba(180, 83, 9, 0.04);
+    --own-gold: #d97706;
+    --own-gold-light: #b45309;
+    --own-gold-border: rgba(217, 119, 6, 0.45);
+    --own-gold-border-strong: rgba(180, 83, 9, 0.85);
+    --own-gold-glow: 0 14px 34px rgba(180, 83, 9, 0.1);
+    --own-text-muted: rgba(28, 25, 23, 0.72);
+  }
+
+  body.own-body {
+    background-image: var(--own-bg-glow);
+    background-attachment: fixed;
+  }
+
+  /* === TOPBAR EKSKLUSIF OWNER === */
+  .own-topbar {
+    border-bottom: 2px solid var(--own-gold-border) !important;
+    backdrop-filter: blur(14px);
+  }
+
+  .own-logo-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .own-crown-tag {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(217, 119, 6, 0.12));
+    border: 1.5px solid var(--own-gold-border-strong);
+    color: var(--own-gold-light);
+  }
+
+  .own-nav-pills {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .own-nav-pills a {
+    padding: 0.42rem 0.85rem;
+    border-radius: 999px;
+    border: 1.5px solid transparent;
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+
+  .own-nav-pills a.is-current,
+  .own-nav-pills a:hover {
+    border-color: var(--own-gold-border-strong);
+    background: rgba(245, 158, 11, 0.12);
+    color: var(--own-gold-light);
+  }
+
+  /* === COMMAND BANNER (HERO KHUSUS OWNER) === */
+  .own-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    padding: clamp(1.4rem, 3vw, 2.2rem);
+    margin-bottom: 1.5rem;
+    border-radius: 24px;
+    background: var(--own-surface);
+    border: 2px solid var(--own-gold-border);
+    box-shadow: var(--own-gold-glow);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .own-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, rgba(245, 158, 11, 0.09) 0%, transparent 55%);
+    pointer-events: none;
+  }
+
+  .own-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    color: var(--own-gold-light);
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1.5px solid var(--own-gold-border);
+  }
+
+  .own-hero h1 {
+    font-family: 'Cinzel', 'Space Grotesk', serif;
+    font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    margin: 0.65rem 0 0.4rem;
+    background: linear-gradient(120deg, #fde68a, #f59e0b, #fbbf24);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  [data-theme="light"] .own-hero h1 {
+    background: linear-gradient(120deg, #92400e, #d97706, #b45309);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .own-hero p {
+    color: var(--own-text-muted);
+    margin: 0;
+    max-width: 58ch;
+    font-size: 0.94rem;
+  }
+
+  .own-hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+
+  .own-btn-gold {
+    background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+    color: #11111b !important;
+    font-weight: 800 !important;
+    border: 2px solid #fde68a !important;
+    box-shadow: 0 8px 22px rgba(245, 158, 11, 0.28);
+  }
+
+  .own-btn-gold:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+  }
+
+  .own-btn-outline {
+    border: 2px solid var(--own-gold-border) !important;
+    color: var(--own-gold-light) !important;
+    background: rgba(245, 158, 11, 0.06) !important;
+    font-weight: 700 !important;
+  }
+
+  .own-btn-outline:hover {
+    border-color: var(--own-gold-border-strong) !important;
+    background: rgba(245, 158, 11, 0.14) !important;
+  }
+
+  /* === QUICK JUMP BAR === */
+  .own-jump-bar {
+    display: flex;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.4rem;
+  }
+
+  .own-jump-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.95rem;
+    border-radius: 12px;
+    background: var(--own-surface);
+    border: 2px solid var(--own-gold-border);
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .own-jump-chip:hover {
+    transform: translateY(-2px);
+    border-color: var(--own-gold-border-strong);
+  }
+
+  /* === KARTU STATISTIK VIP === */
+  .own-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .own-stat-card {
+    padding: 1.25rem 1.35rem;
+    border-radius: 20px;
+    background: var(--own-surface);
+    border: 2px solid var(--own-gold-border) !important;
+    box-shadow: var(--own-gold-glow);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+
+  .own-stat-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--own-gold-border-strong) !important;
+  }
+
+  .own-stat-card small {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--own-text-muted);
+    margin-bottom: 0.3rem;
+  }
+
+  .own-stat-card b {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
+    color: var(--own-gold-light);
+    line-height: 1;
+  }
+
+  .own-stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 1.35rem;
+    background: rgba(245, 158, 11, 0.14);
+    border: 2px solid var(--own-gold-border);
+    color: var(--own-gold-light);
+    flex-shrink: 0;
+  }
+
+  /* === PANEL & FORM OWNER === */
+  .own-panel {
+    background: var(--own-surface) !important;
+    border: 2px solid var(--own-gold-border) !important;
+    border-radius: 22px !important;
+    padding: clamp(1.2rem, 2.6vw, 1.75rem) !important;
+    box-shadow: var(--own-gold-glow);
+  }
+
+  .own-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-bottom: 0.9rem;
+    margin-bottom: 1.1rem;
+    border-bottom: 2px solid var(--own-gold-border);
+  }
+
+  .own-panel-head h2,
+  .own-panel-head h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    margin: 0.2rem 0 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .own-panel .input,
+  .own-panel select,
+  .own-panel textarea,
+  .own-panel .imagePreviewBox {
+    border: 2px solid var(--own-gold-border) !important;
+    background: var(--own-surface-soft) !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .own-panel .input:focus,
+  .own-panel select:focus,
+  .own-panel textarea:focus {
+    outline: none;
+    border-color: var(--own-gold-border-strong) !important;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+  }
+
+  /* Kartu item user & produk dinamis yang dirender owner.js */
+  #users > *,
+  #productList > * {
+    border: 2px solid var(--own-gold-border) !important;
+    border-radius: 16px !important;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  #users > *:hover,
+  #productList > *:hover {
+    border-color: var(--own-gold-border-strong) !important;
+  }
+
+  .own-security-note {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-top: 1.25rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 14px;
+    background: rgba(245, 158, 11, 0.08);
+    border: 2px solid var(--own-gold-border);
+    font-size: 0.84rem;
+    color: var(--own-text-muted);
+  }
+
+  /* === SMOOTH SCROLL REVEAL === */
+  .kz-reveal {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+    transition:
+      opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.25s ease;
+  }
+  .kz-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @media (max-width: 780px) {
+    .own-stats {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>
 </head>
-<body>
-<header class="topbar"><div class="container nav">
-  <a class="logo" href="index.html">✦ KENZZ<span>STORE</span></a>
-  <nav><a href="index.html">Toko</a><a href="admin.html">Admin</a><a href="owner.html">Owner</a></nav>
-  <div class="navright"><span id="whoami" class="muted"></span><button class="iconbtn" id="themeToggle" type="button" aria-label="Ganti tema" title="Mode siang/malam">☀️</button><button class="btn outline" id="logout">Keluar</button></div>
-</div></header>
-<main class="container" style="padding:32px 0 70px">
-<div class="pageHead"><div><div class="eyebrow">OWNER CONTROL CENTER</div><h1>Owner Panel</h1><p>Halaman khusus Owner untuk mengelola akses Admin, Member, dan Katalog Produk.</p></div><button class="btn outline" id="refresh">↻ Refresh</button></div>
-<div id="notice" class="panel">Memeriksa sesi login...</div>
-<div id="ownerApp" class="hidden"><div class="stats"><div class="stat"><small>Total akun</small><b id="totalUsers">0</b></div><div class="stat"><small>Admin</small><b id="adminCount">0</b></div><div class="stat"><small>Owner</small><b id="ownerCount">0</b></div></div><div class="panel"><h3>Manajemen akun</h3><input id="search" class="input" placeholder="Cari nama atau email..."><div id="users" style="margin-top:12px"></div></div>
-<section class="panel" style="margin-top:18px" id="productManager">
- <div class="pageHead" style="margin-bottom:16px"><div><div class="eyebrow">PRODUCT CONTROL</div><h2 style="margin:7px 0;font-family:Space Grotesk">Kelola Produk</h2><p>Tambah produk baru, ubah detail, atau hapus produk dari toko.</p></div><button class="btn outline" id="resetProduct" type="button">+ Produk baru</button></div>
- <form id="productForm" class="adminGrid">
-  <div>
-   <label class="label" for="productImage">Foto produk</label><input class="input" id="productImage" type="file" accept="image/*">
-   <div id="imagePreview" class="imagePreviewBox"><span class="muted">Preview foto produk</span></div>
-   <label class="label" for="productName">Nama produk</label><input class="input" id="productName" required maxlength="120" placeholder="Contoh: Premium Account 1 Bulan">
-   <label class="label" for="productCategory">Kategori produk</label><select class="input" id="productCategory"><option value="app">Aplikasi</option><option value="digital" selected>Digital</option><option value="other">Lainnya</option></select>
-   <label class="label" for="productPrice">Harga dasar / cadangan (Rp)</label><input class="input" id="productPrice" type="number" min="1" step="1" required placeholder="15000">
-   <label class="label" for="productOptions">Pilihan harga &amp; durasi</label><textarea class="input" id="productOptions" rows="5" placeholder="1 Bulan | 15000&#10;3 Bulan | 35000"></textarea><small class="hint">Satu pilihan per baris dengan format: Nama pilihan | Harga. Jika dikosongkan, harga dasar dipakai sebagai satu pilihan.</small>
+<body class="own-body">
+
+<header class="topbar own-topbar">
+  <div class="container nav">
+    <a class="logo own-logo-wrap" href="index.html">
+      <span>✦ KENZZ<span>STORE</span></span>
+      <span class="own-crown-tag">♛ OWNER</span>
+    </a>
+    <nav class="own-nav-pills">
+      <a href="index.html">Toko</a>
+      <a href="admin.html">Admin</a>
+      <a class="is-current" href="owner.html">Owner</a>
+    </nav>
+    <div class="navright">
+      <span id="whoami" class="muted"></span>
+      <button class="iconbtn" id="themeToggle" type="button" aria-label="Ganti tema" title="Mode siang/malam">☀️</button>
+      <button class="btn own-btn-outline" id="logout">Keluar</button>
+    </div>
   </div>
-  <div>
-   <label class="label" for="productDescription">Deskripsi produk</label><textarea class="input" id="productDescription" rows="5" maxlength="2000" placeholder="Jelaskan detail dan manfaat produk..."></textarea>
-   <label class="label" for="productStock">Stok produk</label><input class="input" id="productStock" type="number" min="-1" step="1" value="-1"><small class="hint">Isi -1 untuk stok tidak terbatas.</small>
-   <label class="label" for="productRelease">Tahap rilis produk</label><select class="input" id="productRelease"><option value="released">Sudah dirilis — tersedia untuk dibeli</option><option value="upcoming">Produk mendatang — belum tersedia</option></select><small class="hint">Produk mendatang hanya muncul di katalog Produk Mendatang, tidak di beranda atau katalog toko biasa. Bisa dirilis kapan saja lewat Edit.</small>
-   <label class="label" for="productActive">Status produk</label><select class="input" id="productActive"><option value="true">Aktif — tampil di toko</option><option value="false">Nonaktif — disembunyikan</option></select>
-   <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:18px"><button class="btn main" id="saveProduct" type="submit">Simpan produk</button><button class="btn outline" id="cancelEdit" type="button">Batal</button></div>
+</header>
+
+<main class="container" style="padding:28px 0 76px">
+  <!-- 1. EXECUTIVE OWNER HERO -->
+  <section class="own-hero kz-reveal">
+    <div>
+      <span class="own-eyebrow">♛ EXECUTIVE COMMAND CENTER • PRIVILEGED ACCESS</span>
+      <h1>Owner Control Panel</h1>
+      <p>Pusat kendali penuh Kenzz Store untuk mengatur hak akses Admin &amp; Member, merilis produk baru, serta mengontrol harga dan stok secara real-time.</p>
+    </div>
+    <div class="own-hero-actions">
+      <a class="btn own-btn-outline" href="index.html">↗ Lihat Toko</a>
+      <button class="btn own-btn-gold" id="refresh" type="button">↻ Sinkronkan Data</button>
+    </div>
+  </section>
+
+  <!-- STATUS LOGIN / VERIFIKASI ROLE -->
+  <div id="notice" class="panel own-panel kz-reveal" style="margin-bottom:1.25rem;">Memeriksa sesi login Owner...</div>
+
+  <div id="ownerApp" class="hidden">
+    <!-- NAVIGASI CEPAT ANTAR BAGIAN -->
+    <div class="own-jump-bar kz-reveal">
+      <a class="own-jump-chip" href="#accountManager">👥 Manajemen Akun &amp; Role</a>
+      <a class="own-jump-chip" href="#productManager">📦 Tambah &amp; Edit Produk</a>
+      <a class="own-jump-chip" href="#catalogArchive">🗂️ Arsip Katalog Toko</a>
+    </div>
+
+    <!-- 2. STATISTIK VIP -->
+    <div class="own-stats">
+      <div class="own-stat-card kz-reveal">
+        <div>
+          <small>Total Akun Terdaftar</small>
+          <b id="totalUsers">0</b>
+        </div>
+        <div class="own-stat-icon">👥</div>
+      </div>
+      <div class="own-stat-card kz-reveal">
+        <div>
+          <small>Administrator Aktif</small>
+          <b id="adminCount">0</b>
+        </div>
+        <div class="own-stat-icon">🛡️</div>
+      </div>
+      <div class="own-stat-card kz-reveal">
+        <div>
+          <small>Akun Owner</small>
+          <b id="ownerCount">0</b>
+        </div>
+        <div class="own-stat-icon">♛</div>
+      </div>
+    </div>
+
+    <!-- 3. MANAJEMEN AKUN & ROLE -->
+    <section class="panel own-panel kz-reveal" id="accountManager">
+      <div class="own-panel-head">
+        <div>
+          <div class="eyebrow" style="color:var(--own-gold-light);">ACCESS AUTHORITY</div>
+          <h3>👥 Manajemen Akun &amp; Role</h3>
+        </div>
+        <span class="own-crown-tag">ROLE CONTROL</span>
+      </div>
+      <input id="search" class="input" placeholder="Cari nama atau email member / admin...">
+      <div id="users" style="margin-top:14px"></div>
+    </section>
+
+    <!-- 4. KELOLA PRODUK -->
+    <section class="panel own-panel kz-reveal" style="margin-top:22px" id="productManager">
+      <div class="own-panel-head">
+        <div>
+          <div class="eyebrow" style="color:var(--own-gold-light);">PRODUCT STUDIO</div>
+          <h2>📦 Kelola Katalog Produk</h2>
+          <p class="muted" style="margin:4px 0 0;font-size:0.88rem;">Tambah produk baru, atur variasi harga &amp; durasi, atau jadwalkan sebagai Produk Mendatang.</p>
+        </div>
+        <button class="btn own-btn-gold" id="resetProduct" type="button">+ Produk Baru</button>
+      </div>
+
+      <form id="productForm" class="adminGrid">
+        <div>
+          <label class="label" for="productImage">Foto produk</label>
+          <input class="input" id="productImage" type="file" accept="image/*">
+          <div id="imagePreview" class="imagePreviewBox"><span class="muted">Preview foto produk</span></div>
+
+          <label class="label" for="productName">Nama produk</label>
+          <input class="input" id="productName" required maxlength="120" placeholder="Contoh: Premium Account 1 Bulan">
+
+          <label class="label" for="productCategory">Kategori produk</label>
+          <select class="input" id="productCategory">
+            <option value="app">Aplikasi</option>
+            <option value="digital" selected>Digital</option>
+            <option value="other">Lainnya</option>
+          </select>
+
+          <label class="label" for="productPrice">Harga dasar / cadangan (Rp)</label>
+          <input class="input" id="productPrice" type="number" min="1" step="1" required placeholder="15000">
+
+          <label class="label" for="productOptions">Pilihan harga &amp; durasi</label>
+          <textarea class="input" id="productOptions" rows="5" placeholder="1 Bulan | 15000&#10;3 Bulan | 35000"></textarea>
+          <small class="hint">Satu pilihan per baris dengan format: Nama pilihan | Harga. Jika dikosongkan, harga dasar dipakai sebagai satu pilihan.</small>
+        </div>
+
+        <div>
+          <label class="label" for="productDescription">Deskripsi produk</label>
+          <textarea class="input" id="productDescription" rows="5" maxlength="2000" placeholder="Jelaskan detail dan manfaat produk..."></textarea>
+
+          <label class="label" for="productStock">Stok produk</label>
+          <input class="input" id="productStock" type="number" min="-1" step="1" value="-1">
+          <small class="hint">Isi -1 untuk stok tidak terbatas.</small>
+
+          <label class="label" for="productRelease">Tahap rilis produk</label>
+          <select class="input" id="productRelease">
+            <option value="released">Sudah dirilis — tersedia untuk dibeli</option>
+            <option value="upcoming">Produk mendatang — belum tersedia</option>
+          </select>
+          <small class="hint">Produk mendatang hanya muncul di katalog Produk Mendatang, tidak di beranda atau katalog toko biasa. Bisa dirilis kapan saja lewat Edit.</small>
+
+          <label class="label" for="productActive">Status produk</label>
+          <select class="input" id="productActive">
+            <option value="true">Aktif — tampil di toko</option>
+            <option value="false">Nonaktif — disembunyikan</option>
+          </select>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
+            <button class="btn own-btn-gold" id="saveProduct" type="submit">✓ Simpan Produk</button>
+            <button class="btn own-btn-outline" id="cancelEdit" type="button">Batal</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="divider" style="margin:24px 0;"></div>
+
+      <div id="catalogArchive">
+        <div class="own-panel-head" style="border-bottom:none;padding-bottom:0.4rem;margin-bottom:0.6rem;">
+          <h3>🗂️ Daftar Semua Produk</h3>
+        </div>
+        <input class="input" id="productSearch" placeholder="Cari nama produk di katalog...">
+        <div id="productList" style="margin-top:14px"></div>
+      </div>
+    </section>
+
+    <div class="own-security-note kz-reveal">
+      <strong style="color:var(--own-gold-light);">♛ Protokol Keamanan Owner:</strong>
+      <span>Akun berstatus Owner terkunci secara sistem dan tidak dapat diturunkan lewat panel. Hanya Owner yang berwenang mengangkat atau mencabut akses Admin.</span>
+    </div>
   </div>
- </form>
- <div class="divider"></div><h3>Daftar produk</h3><input class="input" id="productSearch" placeholder="Cari nama produk..."><div id="productList" style="margin-top:12px"></div>
-</section>
-<p class="hint" style="margin-top:14px">Owner tidak dapat diubah melalui panel. Hanya Owner yang dapat mengangkat atau menurunkan Admin.</p></div>
-</main><div class="toast" id="toast"></div><script src="theme.js"></script><script src="owner.js"></script></body></html>
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="theme.js"></script><script src="owner.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.kz-reveal').forEach((el, i) => {
+      el.style.transitionDelay = `${(i % 4) * 65}ms`;
+      io.observe(el);
+    });
+  });
+</script>
+</body></html>

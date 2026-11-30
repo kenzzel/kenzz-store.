@@ -473,7 +473,7 @@
   </div>
 </header>
 
-<!-- DRAWER MENU OWNER (TOKO, ADMIN, TESTIMONI, OWNER, EMAIL & KELUAR) -->
+<!-- DRAWER MENU OWNER (TOKO, SALURAN TESTIMONI, ADMIN, OWNER, EMAIL & KELUAR) -->
 <div class="drawerBackdrop" id="ownDrawerBackdrop"></div>
 <aside class="rightDrawer own-drawer" id="ownRightDrawer" aria-hidden="true">
   <div class="drawerHead">
@@ -732,9 +732,28 @@
 
     // 3. Kontrol Saluran Testimoni (Khusus Owner)
     (async () => {
-      const sbUrl = window.SUPABASE_URL || window.CONFIG?.SUPABASE_URL || window.KENZZ_CONFIG?.supabaseUrl;
-      const sbKey = window.SUPABASE_ANON_KEY || window.CONFIG?.SUPABASE_ANON_KEY || window.KENZZ_CONFIG?.supabaseAnonKey;
-      const sb = window.sb || window.supabaseClient || (window.supabase && sbUrl && sbKey ? window.supabase.createClient(sbUrl, sbKey) : null);
+      const resolveSupabase = async () => {
+        for (const k of Object.keys(window)) {
+          try {
+            const val = window[k];
+            if (val && typeof val === 'object' && typeof val.from === 'function' && val.auth) return val;
+          } catch (_) {}
+        }
+        let url = window.SUPABASE_URL || window.supabaseUrl || window.CONFIG?.SUPABASE_URL || window.KENZZ_CONFIG?.supabaseUrl;
+        let key = window.SUPABASE_ANON_KEY || window.supabaseAnonKey || window.CONFIG?.SUPABASE_ANON_KEY || window.KENZZ_CONFIG?.supabaseAnonKey;
+        if ((!url || !key) && window.supabase?.createClient) {
+          try {
+            const raw = await fetch('config.js').then(r => r.text());
+            const u = raw.match(/https:\/\/[a-zA-Z0-9-]+\.supabase\.co/);
+            const k = raw.match(/eyJ[a-zA-Z0-9_-]+\.[a-zA-Z0-9_-]+\.[a-zA-Z0-9_-]+/);
+            if (u) url = u[0];
+            if (k) key = k[0];
+          } catch (_) {}
+        }
+        return (window.supabase?.createClient && url && key) ? window.supabase.createClient(url, key) : null;
+      };
+
+      const sb = await resolveSupabase();
       if (!sb) return;
 
       const form = document.getElementById('channelPostForm');

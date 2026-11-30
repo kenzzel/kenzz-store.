@@ -17,12 +17,13 @@
   :root {
     --own-bg-glow: radial-gradient(circle at 12% 0%, rgba(245, 158, 11, 0.16), transparent 42%),
                    radial-gradient(circle at 88% 8%, rgba(168, 85, 247, 0.14), transparent 45%);
-    --own-surface: rgba(20, 17, 30, 0.86);
-    --own-surface-soft: rgba(255, 255, 255, 0.03);
+    --own-surface: rgba(20, 17, 30, 0.88);
+    --own-surface-solid: #14111e;
+    --own-surface-soft: rgba(255, 255, 255, 0.035);
     --own-gold: #f59e0b;
     --own-gold-light: #fcd34d;
     --own-gold-border: rgba(245, 158, 11, 0.48);
-    --own-gold-border-strong: rgba(245, 158, 11, 0.85);
+    --own-gold-border-strong: rgba(245, 158, 11, 0.88);
     --own-gold-glow: 0 18px 45px rgba(245, 158, 11, 0.12);
     --own-text-muted: rgba(255, 255, 255, 0.72);
   }
@@ -30,12 +31,13 @@
   [data-theme="light"] {
     --own-bg-glow: radial-gradient(circle at 12% 0%, rgba(217, 119, 6, 0.13), transparent 45%),
                    radial-gradient(circle at 88% 8%, rgba(124, 58, 237, 0.09), transparent 45%);
-    --own-surface: rgba(255, 253, 247, 0.94);
-    --own-surface-soft: rgba(180, 83, 9, 0.04);
+    --own-surface: rgba(255, 253, 247, 0.96);
+    --own-surface-solid: #fffdf7;
+    --own-surface-soft: rgba(180, 83, 9, 0.045);
     --own-gold: #d97706;
     --own-gold-light: #b45309;
     --own-gold-border: rgba(217, 119, 6, 0.45);
-    --own-gold-border-strong: rgba(180, 83, 9, 0.85);
+    --own-gold-border-strong: rgba(180, 83, 9, 0.88);
     --own-gold-glow: 0 14px 34px rgba(180, 83, 9, 0.1);
     --own-text-muted: rgba(28, 25, 23, 0.72);
   }
@@ -45,16 +47,23 @@
     background-attachment: fixed;
   }
 
-  /* === TOPBAR EKSKLUSIF OWNER === */
+  /* === TOPBAR RINGKAS OWNER === */
   .own-topbar {
     border-bottom: 2px solid var(--own-gold-border) !important;
     backdrop-filter: blur(14px);
   }
 
+  .own-topbar .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
   .own-logo-wrap {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.55rem;
   }
 
   .own-crown-tag {
@@ -67,27 +76,111 @@
     background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(217, 119, 6, 0.12));
     border: 1.5px solid var(--own-gold-border-strong);
     color: var(--own-gold-light);
+    white-space: nowrap;
   }
 
-  .own-nav-pills {
+  .own-navright {
     display: inline-flex;
     align-items: center;
+    gap: 0.55rem;
+  }
+
+  .own-navright .iconbtn {
+    border: 2px solid var(--own-gold-border) !important;
+  }
+
+  .own-navright .iconbtn:hover {
+    border-color: var(--own-gold-border-strong) !important;
+  }
+
+  /* === DRAWER MENU GARIS TIGA KHUSUS OWNER === */
+  .own-drawer {
+    background: var(--own-surface-solid) !important;
+    border-left: 2px solid var(--own-gold-border) !important;
+  }
+
+  .own-drawer .drawerHead {
+    border-bottom: 2px solid var(--own-gold-border);
+    padding-bottom: 0.9rem;
+  }
+
+  .own-drawer-profile {
+    padding: 0.9rem 1rem;
+    margin: 0.85rem 0;
+    border-radius: 16px;
+    background: var(--own-surface-soft);
+    border: 2px solid var(--own-gold-border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .own-drawer-profile-label {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--own-gold-light);
+  }
+
+  .own-drawer-profile #whoami {
+    font-size: 0.86rem;
+    font-weight: 600;
+    word-break: break-all;
+    color: inherit !important;
+  }
+
+  .own-drawer-links {
+    display: flex;
+    flex-direction: column;
     gap: 0.45rem;
   }
 
-  .own-nav-pills a {
-    padding: 0.42rem 0.85rem;
-    border-radius: 999px;
-    border: 1.5px solid transparent;
+  .own-drawer-links a {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.72rem 0.9rem;
+    border-radius: 13px;
+    border: 2px solid transparent;
+    text-decoration: none;
+    color: inherit;
     font-weight: 600;
     transition: all 0.2s ease;
   }
 
-  .own-nav-pills a.is-current,
-  .own-nav-pills a:hover {
-    border-color: var(--own-gold-border-strong);
+  .own-drawer-links a:hover,
+  .own-drawer-links a.is-current {
     background: rgba(245, 158, 11, 0.12);
+    border-color: var(--own-gold-border-strong);
     color: var(--own-gold-light);
+  }
+
+  .own-drawer-footer {
+    margin-top: auto;
+    padding-top: 0.95rem;
+    border-top: 2px solid var(--own-gold-border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .own-logout-btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    border: 2px solid rgba(239, 68, 68, 0.65) !important;
+    background: rgba(239, 68, 68, 0.12) !important;
+    color: #fca5a5 !important;
+    font-weight: 700 !important;
+  }
+
+  [data-theme="light"] .own-logout-btn {
+    color: #b91c1c !important;
+  }
+
+  .own-logout-btn:hover {
+    border-color: #ef4444 !important;
+    background: rgba(239, 68, 68, 0.22) !important;
   }
 
   /* === COMMAND BANNER (HERO KHUSUS OWNER) === */
@@ -318,7 +411,6 @@
     box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
   }
 
-  /* Kartu item user & produk dinamis yang dirender owner.js */
   #users > *,
   #productList > * {
     border: 2px solid var(--own-gold-border) !important;
@@ -367,24 +459,49 @@
 </head>
 <body class="own-body">
 
+<!-- TOPBAR BERSIH: HANYA LOGO, MODE SIANG/MALAM & MENU GARIS TIGA -->
 <header class="topbar own-topbar">
   <div class="container nav">
     <a class="logo own-logo-wrap" href="index.html">
       <span>✦ KENZZ<span>STORE</span></span>
       <span class="own-crown-tag">♛ OWNER</span>
     </a>
-    <nav class="own-nav-pills">
-      <a href="index.html">Toko</a>
-      <a href="admin.html">Admin</a>
-      <a class="is-current" href="owner.html">Owner</a>
-    </nav>
-    <div class="navright">
-      <span id="whoami" class="muted"></span>
+    <div class="own-navright">
       <button class="iconbtn" id="themeToggle" type="button" aria-label="Ganti tema" title="Mode siang/malam">☀️</button>
-      <button class="btn own-btn-outline" id="logout">Keluar</button>
+      <button class="iconbtn" id="ownMenuBtn" type="button" aria-label="Buka menu owner" aria-expanded="false">☰</button>
     </div>
   </div>
 </header>
+
+<!-- DRAWER MENU OWNER (TOKO, ADMIN, OWNER, EMAIL & KELUAR) -->
+<div class="drawerBackdrop" id="ownDrawerBackdrop"></div>
+<aside class="rightDrawer own-drawer" id="ownRightDrawer" aria-hidden="true">
+  <div class="drawerHead">
+    <div>
+      <small style="color:var(--own-gold-light);font-weight:700;">KENZZ STORE</small>
+      <strong>Menu Owner</strong>
+    </div>
+    <button class="iconbtn" id="ownDrawerClose" type="button" aria-label="Tutup menu">✕</button>
+  </div>
+
+  <!-- INFO AKUN & EMAIL OWNER -->
+  <div class="own-drawer-profile">
+    <span class="own-drawer-profile-label">♛ AKUN TERVERIFIKASI</span>
+    <span id="whoami" class="muted">Memuat sesi...</span>
+  </div>
+
+  <!-- NAVIGASI HALAMAN -->
+  <nav class="own-drawer-links" aria-label="Navigasi Owner">
+    <a href="index.html"><span>⌂</span> Toko (Beranda)</a>
+    <a href="admin.html"><span>🛡️</span> Dashboard Admin</a>
+    <a class="is-current" href="owner.html"><span>♛</span> Owner Panel</a>
+  </nav>
+
+  <!-- TOMBOL KELUAR -->
+  <div class="own-drawer-footer">
+    <button class="btn own-logout-btn" id="logout" type="button">⎋ Keluar Akun</button>
+  </div>
+</aside>
 
 <main class="container" style="padding:28px 0 76px">
   <!-- 1. EXECUTIVE OWNER HERO -->
@@ -534,6 +651,28 @@
 <script src="theme.js"></script><script src="owner.js"></script>
 <script>
   document.addEventListener('DOMContentLoaded', () => {
+    // 1. Kontrol Buka/Tutup Menu Garis Tiga Owner
+    const menuBtn = document.getElementById('ownMenuBtn');
+    const drawer = document.getElementById('ownRightDrawer');
+    const backdrop = document.getElementById('ownDrawerBackdrop');
+    const closeBtn = document.getElementById('ownDrawerClose');
+
+    const toggleDrawer = (open) => {
+      if (!drawer || !backdrop) return;
+      drawer.classList.toggle('open', open);
+      backdrop.classList.toggle('open', open);
+      drawer.setAttribute('aria-hidden', String(!open));
+      if (menuBtn) menuBtn.setAttribute('aria-expanded', String(open));
+    };
+
+    if (menuBtn) menuBtn.addEventListener('click', () => toggleDrawer(true));
+    if (closeBtn) closeBtn.addEventListener('click', () => toggleDrawer(false));
+    if (backdrop) backdrop.addEventListener('click', () => toggleDrawer(false));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') toggleDrawer(false);
+    });
+
+    // 2. Smooth Scroll Reveal
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (e.isIntersecting) {

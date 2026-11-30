@@ -473,7 +473,7 @@
   </div>
 </header>
 
-<!-- DRAWER MENU OWNER (TOKO, ADMIN, OWNER, EMAIL & KELUAR) -->
+<!-- DRAWER MENU OWNER (TOKO, ADMIN, TESTIMONI, OWNER, EMAIL & KELUAR) -->
 <div class="drawerBackdrop" id="ownDrawerBackdrop"></div>
 <aside class="rightDrawer own-drawer" id="ownRightDrawer" aria-hidden="true">
   <div class="drawerHead">
@@ -493,6 +493,7 @@
   <!-- NAVIGASI HALAMAN -->
   <nav class="own-drawer-links" aria-label="Navigasi Owner">
     <a href="index.html"><span>⌂</span> Toko (Beranda)</a>
+    <a href="testimoni.html"><span>📢</span> Saluran Testimoni</a>
     <a href="admin.html"><span>🛡️</span> Dashboard Admin</a>
     <a class="is-current" href="owner.html"><span>♛</span> Owner Panel</a>
   </nav>
@@ -509,7 +510,7 @@
     <div>
       <span class="own-eyebrow">♛ EXECUTIVE COMMAND CENTER • PRIVILEGED ACCESS</span>
       <h1>Owner Control Panel</h1>
-      <p>Pusat kendali penuh Kenzz Store untuk mengatur hak akses Admin &amp; Member, merilis produk baru, serta mengontrol harga dan stok secara real-time.</p>
+      <p>Pusat kendali penuh Kenzz Store untuk mengatur hak akses Admin &amp; Member, merilis produk baru, serta mengirim bukti transaksi ke Saluran Testimoni.</p>
     </div>
     <div class="own-hero-actions">
       <a class="btn own-btn-outline" href="index.html">↗ Lihat Toko</a>
@@ -640,47 +641,48 @@
         <div id="productList" style="margin-top:14px"></div>
       </div>
     </section>
-<!-- 5. STUDIO SALURAN TESTIMONI (KHUSUS OWNER) -->
-<section class="panel own-panel kz-reveal" style="margin-top:22px" id="channelStudio">
-  <div class="own-panel-head">
-    <div>
-      <div class="eyebrow" style="color:var(--own-gold-light);">OFFICIAL BROADCAST CHANNEL</div>
-      <h2>📢 Kirim ke Saluran Testimoni</h2>
-      <p class="muted" style="margin:4px 0 0;font-size:0.88rem;">Unggah screenshot bukti transfer / chat sukses beserta pesan. Hanya Owner yang memiliki akses kirim &amp; hapus.</p>
-    </div>
-    <a class="btn own-btn-outline" href="testimoni.html" target="_blank">↗ Buka Saluran</a>
-  </div>
 
-  <form id="channelPostForm" class="adminGrid">
-    <div>
-      <label class="label" for="testiImage">Foto bukti transaksi (opsional)</label>
-      <input class="input" id="testiImage" type="file" accept="image/*">
-      <div id="testiPreview" class="imagePreviewBox" style="margin-top:10px;"><span class="muted">Preview foto bukti testimoni</span></div>
-    </div>
-
-    <div>
-      <label class="label" for="testiTag">Label kiriman</label>
-      <select class="input" id="testiTag">
-        <option value="TRANSAKSI SUKSES">✓ TRANSAKSI SUKSES</option>
-        <option value="TESTIMONI PEMBELI">★ TESTIMONI PEMBELI</option>
-        <option value="RESTOCK INFO">⚡ RESTOCK INFO</option>
-        <option value="PENGUMUMAN">📢 PENGUMUMAN</option>
-      </select>
-
-      <label class="label" for="testiMessage">Pesan testimoni / keterangan</label>
-      <textarea class="input" id="testiMessage" rows="5" required maxlength="1500" placeholder="Contoh: Done order Spotify Premium 3 Bulan via QRIS. Terima kasih sudah order di Kenzz Store!"></textarea>
-
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
-        <button class="btn own-btn-gold" id="sendTestiBtn" type="submit">📢 Kirim ke Saluran</button>
+    <!-- 5. STUDIO SALURAN TESTIMONI (KHUSUS OWNER) -->
+    <section class="panel own-panel kz-reveal" style="margin-top:22px" id="channelStudio">
+      <div class="own-panel-head">
+        <div>
+          <div class="eyebrow" style="color:var(--own-gold-light);">OFFICIAL BROADCAST CHANNEL</div>
+          <h2>📢 Kirim ke Saluran Testimoni</h2>
+          <p class="muted" style="margin:4px 0 0;font-size:0.88rem;">Unggah screenshot bukti transfer / chat sukses beserta pesan. Hanya Owner yang memiliki akses kirim &amp; hapus.</p>
+        </div>
+        <a class="btn own-btn-outline" href="testimoni.html" target="_blank">↗ Buka Saluran</a>
       </div>
-    </div>
-  </form>
 
-  <div class="divider" style="margin:22px 0;"></div>
-  <h3 style="margin-bottom:12px;">Riwayat Kiriman Saluran</h3>
-  <div id="ownerTestiList" style="display:flex;flex-direction:column;gap:10px;"></div>
-</section>
-    
+      <form id="channelPostForm" class="adminGrid">
+        <div>
+          <label class="label" for="testiImage">Foto bukti transaksi (opsional)</label>
+          <input class="input" id="testiImage" type="file" accept="image/*">
+          <div id="testiPreview" class="imagePreviewBox" style="margin-top:10px;"><span class="muted">Preview foto bukti testimoni</span></div>
+        </div>
+
+        <div>
+          <label class="label" for="testiTag">Label kiriman</label>
+          <select class="input" id="testiTag">
+            <option value="TRANSAKSI SUKSES">✓ TRANSAKSI SUKSES</option>
+            <option value="TESTIMONI PEMBELI">★ TESTIMONI PEMBELI</option>
+            <option value="RESTOCK INFO">⚡ RESTOCK INFO</option>
+            <option value="PENGUMUMAN">📢 PENGUMUMAN</option>
+          </select>
+
+          <label class="label" for="testiMessage">Pesan testimoni / keterangan</label>
+          <textarea class="input" id="testiMessage" rows="5" required maxlength="1500" placeholder="Contoh: Done order Spotify Premium 3 Bulan via QRIS. Terima kasih sudah order di Kenzz Store!"></textarea>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+            <button class="btn own-btn-gold" id="sendTestiBtn" type="submit">📢 Kirim ke Saluran</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="divider" style="margin:22px 0;"></div>
+      <h3 style="margin-bottom:12px;">Riwayat Kiriman Saluran</h3>
+      <div id="ownerTestiList" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </section>
+
     <div class="own-security-note kz-reveal">
       <strong style="color:var(--own-gold-light);">♛ Protokol Keamanan Owner:</strong>
       <span>Akun berstatus Owner terkunci secara sistem dan tidak dapat diturunkan lewat panel. Hanya Owner yang berwenang mengangkat atau mencabut akses Admin.</span>
@@ -726,114 +728,115 @@
     document.querySelectorAll('.kz-reveal').forEach((el, i) => {
       el.style.transitionDelay = `${(i % 4) * 65}ms`;
       io.observe(el);
-      // === KONTROL SALURAN TESTIMONI (KHUSUS OWNER) ===
-(async () => {
-  const sbUrl = window.SUPABASE_URL || window.CONFIG?.SUPABASE_URL || window.KENZZ_CONFIG?.supabaseUrl;
-  const sbKey = window.SUPABASE_ANON_KEY || window.CONFIG?.SUPABASE_ANON_KEY || window.KENZZ_CONFIG?.supabaseAnonKey;
-  const sb = window.sb || window.supabaseClient || (window.supabase && sbUrl && sbKey ? window.supabase.createClient(sbUrl, sbKey) : null);
-  if (!sb) return;
+    });
 
-  const form = document.getElementById('channelPostForm');
-  const fileInput = document.getElementById('testiImage');
-  const previewBox = document.getElementById('testiPreview');
-  const tagInput = document.getElementById('testiTag');
-  const msgInput = document.getElementById('testiMessage');
-  const sendBtn = document.getElementById('sendTestiBtn');
-  const listEl = document.getElementById('ownerTestiList');
+    // 3. Kontrol Saluran Testimoni (Khusus Owner)
+    (async () => {
+      const sbUrl = window.SUPABASE_URL || window.CONFIG?.SUPABASE_URL || window.KENZZ_CONFIG?.supabaseUrl;
+      const sbKey = window.SUPABASE_ANON_KEY || window.CONFIG?.SUPABASE_ANON_KEY || window.KENZZ_CONFIG?.supabaseAnonKey;
+      const sb = window.sb || window.supabaseClient || (window.supabase && sbUrl && sbKey ? window.supabase.createClient(sbUrl, sbKey) : null);
+      if (!sb) return;
 
-  if (!form || !listEl) return;
+      const form = document.getElementById('channelPostForm');
+      const fileInput = document.getElementById('testiImage');
+      const previewBox = document.getElementById('testiPreview');
+      const tagInput = document.getElementById('testiTag');
+      const msgInput = document.getElementById('testiMessage');
+      const sendBtn = document.getElementById('sendTestiBtn');
+      const listEl = document.getElementById('ownerTestiList');
 
-  fileInput.addEventListener('change', () => {
-    const file = fileInput.files?.[0];
-    if (!file) {
-      previewBox.innerHTML = '<span class="muted">Preview foto bukti testimoni</span>';
-      return;
-    }
-    const url = URL.createObjectURL(file);
-    previewBox.innerHTML = `<img src="${url}" alt="Preview" style="max-height:180px;border-radius:12px;">`;
-  });
+      if (!form || !listEl) return;
 
-  const esc = (s) => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+      fileInput.addEventListener('change', () => {
+        const file = fileInput.files?.[0];
+        if (!file) {
+          previewBox.innerHTML = '<span class="muted">Preview foto bukti testimoni</span>';
+          return;
+        }
+        const url = URL.createObjectURL(file);
+        previewBox.innerHTML = `<img src="${url}" alt="Preview" style="max-height:180px;border-radius:12px;">`;
+      });
 
-  const renderOwnerPosts = async () => {
-    const { data, error } = await sb.from('testimonials').select('*').order('created_at', { ascending: false });
-    if (error) {
-      listEl.innerHTML = `<div class="muted">Gagal memuat kiriman: ${esc(error.message)}</div>`;
-      return;
-    }
-    if (!data.length) {
-      listEl.innerHTML = '<div class="muted">Belum ada kiriman di saluran testimoni.</div>';
-      return;
-    }
-    listEl.innerHTML = data.map(post => `
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:2px solid var(--own-gold-border);border-radius:14px;">
-        <div style="display:flex;align-items:center;gap:12px;min-width:0;">
-          ${post.image_url ? `<img src="${esc(post.image_url)}" alt="" style="width:52px;height:52px;object-fit:cover;border-radius:10px;border:1.5px solid var(--own-gold-border);flex-shrink:0;">` : ''}
-          <div style="min-width:0;">
-            <small style="color:var(--own-gold-light);font-weight:700;">${esc(post.tag)}</small>
-            <p style="margin:2px 0 0;font-size:0.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(post.message)}</p>
+      const esc = (s) => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+      const renderOwnerPosts = async () => {
+        const { data, error } = await sb.from('testimonials').select('*').order('created_at', { ascending: false });
+        if (error) {
+          listEl.innerHTML = `<div class="muted">Gagal memuat kiriman: ${esc(error.message)}</div>`;
+          return;
+        }
+        if (!data.length) {
+          listEl.innerHTML = '<div class="muted">Belum ada kiriman di saluran testimoni.</div>';
+          return;
+        }
+        listEl.innerHTML = data.map(post => `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:2px solid var(--own-gold-border);border-radius:14px;">
+            <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+              ${post.image_url ? `<img src="${esc(post.image_url)}" alt="" style="width:52px;height:52px;object-fit:cover;border-radius:10px;border:1.5px solid var(--own-gold-border);flex-shrink:0;">` : ''}
+              <div style="min-width:0;">
+                <small style="color:var(--own-gold-light);font-weight:700;">${esc(post.tag)}</small>
+                <p style="margin:2px 0 0;font-size:0.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(post.message)}</p>
+              </div>
+            </div>
+            <button type="button" class="btn own-logout-btn" data-del-testi="${post.id}" style="width:auto;padding:6px 12px;flex-shrink:0;">Hapus</button>
           </div>
-        </div>
-        <button type="button" class="btn own-logout-btn" data-del-testi="${post.id}" style="width:auto;padding:6px 12px;flex-shrink:0;">Hapus</button>
-      </div>
-    `).join('');
+        `).join('');
 
-    listEl.querySelectorAll('[data-del-testi]').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        if (!confirm('Hapus kiriman ini dari saluran testimoni?')) return;
-        const { error: delErr } = await sb.from('testimonials').delete().eq('id', btn.dataset.delTesti);
-        if (delErr) return alert('Gagal menghapus: ' + delErr.message);
-        renderOwnerPosts();
+        listEl.querySelectorAll('[data-del-testi]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            if (!confirm('Hapus kiriman ini dari saluran testimoni?')) return;
+            const { error: delErr } = await sb.from('testimonials').delete().eq('id', btn.dataset.delTesti);
+            if (delErr) return alert('Gagal menghapus: ' + delErr.message);
+            renderOwnerPosts();
+          });
+        });
+      };
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const message = msgInput.value.trim();
+        if (!message) return;
+
+        sendBtn.disabled = true;
+        sendBtn.textContent = 'Mengirim...';
+
+        try {
+          const { data: { session } } = await sb.auth.getSession();
+          if (!session?.user) throw new Error('Sesi Owner tidak ditemukan.');
+
+          let imageUrl = null;
+          const file = fileInput.files?.[0];
+          if (file) {
+            const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+            const filePath = `proof-${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext}`;
+            const { error: upErr } = await sb.storage.from('testimonials').upload(filePath, file);
+            if (upErr) throw upErr;
+            const { data: pubData } = sb.storage.from('testimonials').getPublicUrl(filePath);
+            imageUrl = pubData.publicUrl;
+          }
+
+          const { error: insErr } = await sb.from('testimonials').insert({
+            message,
+            image_url: imageUrl,
+            tag: tagInput.value,
+            created_by: session.user.id
+          });
+          if (insErr) throw insErr;
+
+          form.reset();
+          previewBox.innerHTML = '<span class="muted">Preview foto bukti testimoni</span>';
+          await renderOwnerPosts();
+          alert('Berhasil dikirim ke Saluran Testimoni!');
+        } catch (err) {
+          alert('Gagal mengirim: ' + (err.message || err));
+        } finally {
+          sendBtn.disabled = false;
+          sendBtn.textContent = '📢 Kirim ke Saluran';
+        }
       });
-    });
-  };
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const message = msgInput.value.trim();
-    if (!message) return;
-
-    sendBtn.disabled = true;
-    sendBtn.textContent = 'Mengirim...';
-
-    try {
-      const { data: { session } } = await sb.auth.getSession();
-      if (!session?.user) throw new Error('Sesi Owner tidak ditemukan.');
-
-      let imageUrl = null;
-      const file = fileInput.files?.[0];
-      if (file) {
-        const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
-        const filePath = `proof-${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext}`;
-        const { error: upErr } = await sb.storage.from('testimonials').upload(filePath, file);
-        if (upErr) throw upErr;
-        const { data: pubData } = sb.storage.from('testimonials').getPublicUrl(filePath);
-        imageUrl = pubData.publicUrl;
-      }
-
-      const { error: insErr } = await sb.from('testimonials').insert({
-        message,
-        image_url: imageUrl,
-        tag: tagInput.value,
-        created_by: session.user.id
-      });
-      if (insErr) throw insErr;
-
-      form.reset();
-      previewBox.innerHTML = '<span class="muted">Preview foto bukti testimoni</span>';
-      await renderOwnerPosts();
-      alert('Berhasil dikirim ke Saluran Testimoni!');
-    } catch (err) {
-      alert('Gagal mengirim: ' + (err.message || err));
-    } finally {
-      sendBtn.disabled = false;
-      sendBtn.textContent = '📢 Kirim ke Saluran';
-    }
-  });
-
-  renderOwnerPosts();
-})();
-    });
+      renderOwnerPosts();
+    })();
   });
 </script>
 </body></html>

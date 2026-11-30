@@ -30,6 +30,11 @@
 </div>
 
 <style>
+  /* === SMOOTH SCROLL GLOBAL === */
+  html {
+    scroll-behavior: smooth;
+  }
+
   /* === INTRO SPLASH SCREEN === */
   .kenzz-intro-overlay {
     position: fixed;
@@ -158,11 +163,11 @@
     gap: 0.55rem;
     padding-top: 0.85rem;
     margin-top: 0.35rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 2px solid rgba(255, 255, 255, 0.18);
   }
 
   [data-theme="light"] .drawerAccount {
-    border-top-color: rgba(17, 17, 27, 0.1);
+    border-top-color: rgba(17, 17, 27, 0.18);
   }
 
   .drawerAccount .btn {
@@ -171,26 +176,62 @@
     justify-content: center;
   }
 
-  /* === UPGRADE TAMPILAN MENU BERANDA === */
+  /* === VARIABEL WARNA & BORDER LEBIH TEBAL === */
   :root {
-    --kz-card-bg: rgba(255, 255, 255, 0.035);
-    --kz-card-border: rgba(255, 255, 255, 0.11);
-    --kz-card-hover: rgba(124, 92, 255, 0.45);
-    --kz-text-muted: rgba(255, 255, 255, 0.68);
-    --kz-badge-bg: rgba(56, 178, 135, 0.14);
+    --kz-card-bg: rgba(255, 255, 255, 0.04);
+    --kz-card-border: rgba(255, 255, 255, 0.24);
+    --kz-card-hover: rgba(124, 92, 255, 0.78);
+    --kz-text-muted: rgba(255, 255, 255, 0.72);
+    --kz-badge-bg: rgba(56, 178, 135, 0.16);
     --kz-badge-text: #5eead4;
-    --kz-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    --kz-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
   }
   [data-theme="light"] {
-    --kz-card-bg: rgba(17, 17, 27, 0.03);
-    --kz-card-border: rgba(17, 17, 27, 0.12);
-    --kz-card-hover: rgba(79, 70, 229, 0.45);
-    --kz-text-muted: rgba(17, 17, 27, 0.68);
-    --kz-badge-bg: rgba(16, 185, 129, 0.12);
+    --kz-card-bg: rgba(17, 17, 27, 0.035);
+    --kz-card-border: rgba(17, 17, 27, 0.24);
+    --kz-card-hover: rgba(79, 70, 229, 0.75);
+    --kz-text-muted: rgba(17, 17, 27, 0.72);
+    --kz-badge-bg: rgba(16, 185, 129, 0.14);
     --kz-badge-text: #047857;
-    --kz-shadow: 0 14px 30px rgba(17, 17, 27, 0.08);
+    --kz-shadow: 0 14px 30px rgba(17, 17, 27, 0.1);
   }
 
+  /* Pertebal border elemen bawaan dari style.css agar seragam */
+  .topbar {
+    border-bottom: 2px solid var(--kz-card-border) !important;
+  }
+  .rightDrawer {
+    border-left: 2px solid var(--kz-card-border) !important;
+  }
+  .footer {
+    border-top: 2px solid var(--kz-card-border) !important;
+  }
+  .promo,
+  .productGrid > * {
+    border: 2px solid var(--kz-card-border) !important;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+  .promo:hover,
+  .productGrid > *:hover {
+    border-color: var(--kz-card-hover) !important;
+  }
+
+  /* === ANIMASI SCROLL REVEAL (MUNCUL SAAT DIGULIR) === */
+  .kz-reveal {
+    opacity: 0;
+    transform: translateY(34px) scale(0.98);
+    transition:
+      opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.25s ease;
+    will-change: opacity, transform;
+  }
+  .kz-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  /* === TATA LETAK BERANDA === */
   #home.kz-home {
     display: flex;
     flex-direction: column;
@@ -206,7 +247,7 @@
     padding: clamp(1.5rem, 3.5vw, 2.6rem);
     border-radius: 24px;
     background: var(--kz-card-bg);
-    border: 1px solid var(--kz-card-border);
+    border: 2px solid var(--kz-card-border);
     box-shadow: var(--kz-shadow);
     position: relative;
     overflow: hidden;
@@ -253,7 +294,7 @@
     padding: 0.38rem 0.78rem;
     border-radius: 999px;
     background: var(--kz-card-bg);
-    border: 1px solid var(--kz-card-border);
+    border: 2px solid var(--kz-card-border);
     color: var(--kz-text-muted);
   }
 
@@ -261,7 +302,7 @@
     padding: 1.4rem;
     border-radius: 20px;
     background: var(--kz-card-bg);
-    border: 1px solid var(--kz-card-border);
+    border: 2px solid var(--kz-card-border);
     display: flex;
     flex-direction: column;
     gap: 1rem;
@@ -284,6 +325,7 @@
     padding: 0.28rem 0.68rem;
     border-radius: 999px;
     background: var(--kz-badge-bg);
+    border: 1.5px solid currentColor;
     color: var(--kz-badge-text);
   }
 
@@ -291,7 +333,7 @@
     padding: 1.35rem 1rem;
     border-radius: 16px;
     background: linear-gradient(135deg, rgba(37, 84, 232, 0.16), rgba(56, 178, 135, 0.14));
-    border: 1px solid var(--kz-card-border);
+    border: 2px solid var(--kz-card-border);
     text-align: center;
   }
 
@@ -325,7 +367,7 @@
     padding: 0.72rem 0.45rem;
     border-radius: 14px;
     background: var(--kz-card-bg);
-    border: 1px solid var(--kz-card-border);
+    border: 2px solid var(--kz-card-border);
     color: inherit;
     font-size: 0.78rem;
     font-weight: 600;
@@ -357,11 +399,10 @@
     padding: 1.05rem 1.1rem;
     border-radius: 18px;
     background: var(--kz-card-bg);
-    border: 1px solid var(--kz-card-border);
+    border: 2px solid var(--kz-card-border);
     color: inherit;
     text-align: left;
     cursor: pointer;
-    transition: transform 0.2s ease, border-color 0.2s ease;
   }
 
   .kz-quick-card:hover {
@@ -378,7 +419,7 @@
     font-size: 1.15rem;
     flex-shrink: 0;
     background: linear-gradient(135deg, rgba(59, 130, 246, 0.18), rgba(168, 85, 247, 0.18));
-    border: 1px solid var(--kz-card-border);
+    border: 2px solid var(--kz-card-border);
   }
 
   .kz-quick-card strong {
@@ -399,7 +440,7 @@
     padding: 1.5rem;
     border-radius: 22px;
     background: var(--kz-card-bg);
-    border: 1px solid var(--kz-card-border);
+    border: 2px solid var(--kz-card-border);
   }
 
   .kz-steps-grid {
@@ -413,7 +454,11 @@
     padding: 1.1rem;
     border-radius: 16px;
     background: var(--kz-card-bg);
-    border: 1px solid var(--kz-card-border);
+    border: 2px solid var(--kz-card-border);
+  }
+
+  .kz-step-item:hover {
+    border-color: var(--kz-card-hover);
   }
 
   .kz-step-num {
@@ -424,6 +469,7 @@
     padding: 0.22rem 0.6rem;
     border-radius: 999px;
     background: var(--kz-badge-bg);
+    border: 1.5px solid currentColor;
     color: var(--kz-badge-text);
     margin-bottom: 0.55rem;
   }
@@ -508,7 +554,6 @@
     <button data-go="contact"><span>?</span> Kontak</button>
   </nav>
 
-  <!-- TOMBOL AKUN & KERANJANG DIPINDAHKAN KE SINI -->
   <div class="drawerAccount">
     <button class="btn main" id="navProfile" type="button">♙ Profil</button>
     <button class="btn main" id="navLogin" type="button">Login</button>
@@ -524,7 +569,7 @@
 <main class="container">
   <section class="view active kz-home" id="home">
     <!-- 1. HERO UTAMA BERANDA -->
-    <div class="kz-hero-card">
+    <div class="kz-hero-card kz-reveal">
       <div class="kz-hero-left">
         <div class="eyebrow">✦ KENZZ STORE • DIGITAL MARKETPLACE</div>
         <h1>Kebutuhan Digital &amp; <span>Aplikasi Premium</span> Tanpa Ribet.</h1>
@@ -569,28 +614,28 @@
 
     <!-- 2. AKSES CEPAT MENU TOKO -->
     <div class="kz-quick-grid">
-      <button type="button" class="kz-quick-card" data-go="shop">
+      <button type="button" class="kz-quick-card kz-reveal" data-go="shop">
         <div class="kz-quick-icon">▣</div>
         <div>
           <strong>Katalog Toko</strong>
           <span>Lihat semua produk digital &amp; stok tersedia</span>
         </div>
       </button>
-      <button type="button" class="kz-quick-card" data-go="upcoming">
+      <button type="button" class="kz-quick-card kz-reveal" data-go="upcoming">
         <div class="kz-quick-icon">✦</div>
         <div>
           <strong>Produk Mendatang</strong>
           <span>Intip rilisan layanan &amp; promo berikutnya</span>
         </div>
       </button>
-      <button type="button" class="kz-quick-card" data-go="favorites">
+      <button type="button" class="kz-quick-card kz-reveal" data-go="favorites">
         <div class="kz-quick-icon">♡</div>
         <div>
           <strong>Produk Favorit</strong>
           <span>Akses daftar produk yang kamu simpan</span>
         </div>
       </button>
-      <button type="button" class="kz-quick-card" data-go="history">
+      <button type="button" class="kz-quick-card kz-reveal" data-go="history">
         <div class="kz-quick-icon">◷</div>
         <div>
           <strong>Riwayat Pesanan</strong>
@@ -600,7 +645,7 @@
     </div>
 
     <!-- 3. PRODUK PILIHAN (DINAMIS DARI SUPABASE) -->
-    <div>
+    <div class="kz-reveal">
       <div class="sectionHead">
         <div>
           <div class="eyebrow">CURATED FOR YOU</div>
@@ -612,21 +657,21 @@
     </div>
 
     <!-- 4. CARA ORDER 3 LANGKAH -->
-    <div class="kz-steps-wrap">
+    <div class="kz-steps-wrap kz-reveal">
       <div class="eyebrow">CARA ORDER PRAKTIS</div>
       <h2 style="margin:0.25rem 0 0;">Belanja cepat dalam 3 langkah</h2>
       <div class="kz-steps-grid">
-        <div class="kz-step-item">
+        <div class="kz-step-item kz-reveal">
           <span class="kz-step-num">LANGKAH 01</span>
           <h3>Pilih Produk</h3>
           <p>Telusuri katalog aplikasi premium atau produk digital lalu masukkan ke keranjang belanja.</p>
         </div>
-        <div class="kz-step-item">
+        <div class="kz-step-item kz-reveal">
           <span class="kz-step-num">LANGKAH 02</span>
           <h3>Konfirmasi ke WhatsApp</h3>
           <p>Isi nama, nomor WhatsApp, dan email penerima untuk mengirim rincian order ke Owner.</p>
         </div>
-        <div class="kz-step-item">
+        <div class="kz-step-item kz-reveal">
           <span class="kz-step-num">LANGKAH 03</span>
           <h3>Bayar &amp; Terima Akses</h3>
           <p>Selesaikan pembayaran via QRIS, DANA, GoPay, atau transfer bank dan pesanan segera diproses.</p>
@@ -635,7 +680,7 @@
     </div>
 
     <!-- 5. BANNER AJAKAN BAWAH -->
-    <div class="promo">
+    <div class="promo kz-reveal">
       <div>
         <div class="eyebrow">KENZZ STORE</div>
         <h2>One store, many possibilities.</h2>
@@ -655,15 +700,51 @@
 <script src="config.js"></script><script src="theme.js"></script><script src="app.js"></script>
 <script>
   document.addEventListener('DOMContentLoaded', () => {
+    // 1. Tutup Intro Splash Screen
     const intro = document.getElementById('kenzz-intro');
-    if (!intro) return;
-
-    setTimeout(() => {
-      intro.classList.add('fade-out');
+    if (intro) {
       setTimeout(() => {
-        intro.remove();
-      }, 600);
-    }, 3150);
+        intro.classList.add('fade-out');
+        setTimeout(() => intro.remove(), 600);
+      }, 3150);
+    }
+
+    // 2. Smooth Scroll Reveal (Elemen muncul halus saat discroll)
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -35px 0px'
+    });
+
+    const observeElements = (root = document) => {
+      root.querySelectorAll('.kz-reveal').forEach((el, idx) => {
+        if (!el.dataset.kzBound) {
+          el.dataset.kzBound = '1';
+          el.style.transitionDelay = `${(idx % 4) * 70}ms`;
+          revealObserver.observe(el);
+        }
+      });
+    };
+
+    observeElements();
+
+    // Pantau kartu produk dinamis yang dimuat oleh Supabase ke #featured
+    const featuredGrid = document.getElementById('featured');
+    if (featuredGrid) {
+      const mutationObserver = new MutationObserver(() => {
+        Array.from(featuredGrid.children).forEach((card) => {
+          card.classList.add('kz-reveal');
+        });
+        observeElements(featuredGrid);
+      });
+      mutationObserver.observe(featuredGrid, { childList: true });
+    }
   });
 </script>
 </body></html>

@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11111b"><title>Saluran Testimoni — Kenzz Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("kenzz-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="stylesheet" href="style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  html{scroll-behavior:smooth}
+  :root{
+    --kz-card-bg:rgba(255,255,255,.04);
+    --kz-card-border:rgba(255,255,255,.24);
+    --kz-card-hover:rgba(245,158,11,.78);
+    --kz-text-muted:rgba(255,255,255,.72);
+    --kz-bubble-bg:rgba(24,22,38,.92);
+  }
+  [data-theme="light"]{
+    --kz-card-bg:rgba(17,17,27,.035);
+    --kz-card-border:rgba(17,17,27,.24);
+    --kz-card-hover:rgba(217,119,6,.78);
+    --kz-text-muted:rgba(17,17,27,.72);
+    --kz-bubble-bg:#ffffff;
+  }
+
+  .topbar{border-bottom:2px solid var(--kz-card-border)!important}
+  .rightDrawer{border-left:2px solid var(--kz-card-border)!important}
+  .footer{border-top:2px solid var(--kz-card-border)!important}
+  #menuBtn{display:inline-flex;align-items:center;justify-content:center}
+  .kz-drawer-cart-btn{display:flex;align-items:center;justify-content:space-between;width:100%}
+  .kz-drawer-cart-left{display:inline-flex;align-items:center;gap:.65rem}
+  .kz-drawer-badge{font-style:normal;font-size:.75rem;font-weight:700;min-width:22px;height:22px;padding:0 6px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:rgba(56,178,135,.2);color:#5eead4}
+  [data-theme="light"] .kz-drawer-badge{background:rgba(16,185,129,.16);color:#047857}
+  .drawerAccount{display:flex;flex-direction:column;gap:.55rem;padding-top:.85rem;margin-top:.35rem;border-top:2px solid var(--kz-card-border)}
+  .drawerAccount .btn{width:100%;text-align:center;justify-content:center}
+
+  /* === LAYOUT SALURAN TESTIMONI === */
+  .ch-wrap{
+    max-width:780px;
+    margin:0 auto;
+    padding-bottom:2rem;
+  }
+
+  .ch-header-card{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+    flex-wrap:wrap;
+    padding:1.25rem 1.4rem;
+    border-radius:22px;
+    background:var(--kz-card-bg);
+    border:2px solid var(--kz-card-border);
+    margin-bottom:1.25rem;
+  }
+
+  .ch-identity{
+    display:flex;
+    align-items:center;
+    gap:.95rem;
+  }
+
+  .ch-avatar{
+    width:52px;
+    height:52px;
+    border-radius:16px;
+    display:grid;
+    place-items:center;
+    font-size:1.45rem;
+    font-weight:800;
+    background:linear-gradient(135deg,#f59e0b,#d97706);
+    color:#11111b;
+    border:2px solid #fde68a;
+    flex-shrink:0;
+  }
+
+  .ch-title-row{
+    display:flex;
+    align-items:center;
+    gap:.45rem;
+    flex-wrap:wrap;
+  }
+
+  .ch-title-row h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(1.2rem,2.8vw,1.55rem);
+    margin:0;
+  }
+
+  .ch-verified{
+    font-size:.7rem;
+    font-weight:800;
+    letter-spacing:.08em;
+    padding:.2rem .55rem;
+    border-radius:999px;
+    background:rgba(56,178,135,.16);
+    border:1.5px solid #38b287;
+    color:#5eead4;
+  }
+  [data-theme="light"] .ch-verified{color:#047857}
+
+  .ch-sub{
+    font-size:.84rem;
+    color:var(--kz-text-muted);
+    margin:.2rem 0 0;
+  }
+
+  /* Feed Pesan Saluran */
+  .ch-feed{
+    display:flex;
+    flex-direction:column;
+    gap:1rem;
+  }
+
+  .ch-post{
+    padding:1.1rem 1.25rem;
+    border-radius:20px;
+    border-top-left-radius:6px;
+    background:var(--kz-bubble-bg);
+    border:2px solid var(--kz-card-border);
+    transition:transform .2s ease,border-color .2s ease;
+  }
+
+  .ch-post:hover{
+    border-color:var(--kz-card-hover);
+  }
+
+  .ch-post-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:.5rem;
+    margin-bottom:.65rem;
+  }
+
+  .ch-author{
+    display:inline-flex;
+    align-items:center;
+    gap:.45rem;
+    font-size:.82rem;
+    font-weight:800;
+    color:#fbbf24;
+  }
+  [data-theme="light"] .ch-author{color:#b45309}
+
+  .ch-tag{
+    font-size:.7rem;
+    font-weight:700;
+    padding:.18rem .55rem;
+    border-radius:999px;
+    background:rgba(245,158,11,.14);
+    border:1.5px solid rgba(245,158,11,.5);
+    color:inherit;
+  }
+
+  .ch-post-img{
+    width:100%;
+    max-height:420px;
+    object-fit:cover;
+    border-radius:14px;
+    border:2px solid var(--kz-card-border);
+    margin-bottom:.75rem;
+    cursor:zoom-in;
+    display:block;
+  }
+
+  .ch-post-msg{
+    font-size:.95rem;
+    line-height:1.6;
+    white-space:pre-line;
+    margin:0;
+  }
+
+  .ch-post-foot{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:.5rem;
+    margin-top:.75rem;
+    padding-top:.55rem;
+    border-top:1px solid var(--kz-card-border);
+    font-size:.76rem;
+    color:var(--kz-text-muted);
+  }
+
+  /* Bilah Bawah Read-Only (Terkunci untuk Non-Owner) */
+  .ch-lock-bar{
+    margin-top:1.35rem;
+    padding:.95rem 1.2rem;
+    border-radius:16px;
+    background:var(--kz-card-bg);
+    border:2px solid var(--kz-card-border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:.85rem;
+    flex-wrap:wrap;
+    font-size:.85rem;
+    color:var(--kz-text-muted);
+  }
+
+  /* Lightbox Zoom Foto */
+  .ch-lightbox{
+    position:fixed;
+    inset:0;
+    z-index:9998;
+    background:rgba(0,0,0,.88);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    cursor:zoom-out;
+  }
+  .ch-lightbox.hidden{display:none}
+  .ch-lightbox img{
+    max-width:94vw;
+    max-height:88vh;
+    border-radius:16px;
+    border:2px solid rgba(255,255,255,.35);
+  }
+</style>
+</head>
+<body data-page="testimoni">
+
+<header class="topbar">
+  <div class="container nav">
+    <a class="logo" href="index.html">✦ KENZZ<span>STORE</span></a>
+    <nav id="desktopNav">
+      <a href="index.html">Beranda</a>
+      <a href="shop.html">Toko</a>
+      <a href="upcoming.html">Produk Mendatang</a>
+      <a class="active" href="testimoni.html">Saluran Testimoni</a>
+      <a href="contact.html">Kontak</a>
+    </nav>
+    <div class="navright">
+      <button class="iconbtn" id="themeToggle" type="button" aria-label="Ganti tema" title="Mode siang/malam">☀️</button>
+      <button class="iconbtn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<div class="drawerBackdrop" id="drawerBackdrop"></div>
+<aside class="rightDrawer" id="rightDrawer" aria-hidden="true">
+  <div class="drawerHead">
+    <div><small>KENZZ STORE</small><strong>Menu navigasi</strong></div>
+    <button class="iconbtn" id="drawerClose" type="button" aria-label="Tutup menu">✕</button>
+  </div>
+  <nav class="drawerLinks" aria-label="Menu utama">
+    <a href="index.html"><span>⌂</span> Beranda</a>
+    <a href="shop.html"><span>▣</span> Toko</a>
+    <a href="upcoming.html"><span>✦</span> Produk Mendatang</a>
+    <a href="testimoni.html"><span>📢</span> Saluran Testimoni</a>
+    <a href="favorites.html"><span>♡</span> Favorit</a>
+    <a class="kz-drawer-cart-btn" href="cart.html"><span class="kz-drawer-cart-left"><span>🛒</span> Keranjang</span><i class="kz-drawer-badge" id="cartCount">0</i></a>
+    <a href="history.html"><span>◷</span> Riwayat</a>
+    <a href="contact.html"><span>?</span> Kontak</a>
+  </nav>
+  <div class="drawerAccount">
+    <a class="btn main" href="profile.html">♙ Profil</a>
+    <a class="btn outline" href="owner-login.html">Login Owner</a>
+  </div>
+  <div class="drawerTheme"><span>Mode tampilan</span><button id="drawerThemeToggle" class="btn main" type="button">☀️ Mode Siang</button></div>
+</aside>
+
+<main class="container" style="padding:26px 0 70px">
+  <div class="ch-wrap">
+    <!-- HEADER SALURAN -->
+    <div class="ch-header-card">
+      <div class="ch-identity">
+        <div class="ch-avatar">✦</div>
+        <div>
+          <div class="ch-title-row">
+            <h1>Saluran Resmi Kenzz Store</h1>
+            <span class="ch-verified">✓ OFFICIAL CHANNEL</span>
+          </div>
+          <p class="ch-sub">Bukti transaksi sukses, testimoni pelanggan &amp; info resmi langsung dari Owner.</p>
+        </div>
+      </div>
+      <span class="ch-tag" id="postCounter">Memuat...</span>
+    </div>
+
+    <!-- DAFTAR PESAN & FOTO SALURAN -->
+    <div id="channelFeed" class="ch-feed">
+      <div class="panel" style="border:2px solid var(--kz-card-border);">Memuat kiriman saluran testimoni...</div>
+    </div>
+
+    <!-- STATUS READ-ONLY / PINTAS OWNER -->
+    <div class="ch-lock-bar">
+      <span>🔒 <strong>Mode Siaran Satu Arah:</strong> Hanya Owner Kenzz Store yang dapat mengirim pesan atau foto di saluran ini.</span>
+      <a id="ownerPostShortcut" class="btn main hidden" href="owner.html#channelStudio">♛ Kelola &amp; Kirim Testimoni</a>
+    </div>
+  </div>
+</main>
+
+<!-- LIGHTBOX ZOOM FOTO -->
+<div id="imgLightbox" class="ch-lightbox hidden" title="Klik di mana saja untuk menutup">
+  <img id="lightboxImg" src="" alt="Bukti Testimoni">
+</div>
+
+<footer class="footer"><div class="container footrow"><b>✦ KENZZ STORE</b><span>yang asli ada badaknya</span><span>© 2026 Kenzz Store. All rights reserved.</span><a class="textbtn" href="contact.html">Bantuan</a></div></footer>
+
+<script src="config.js"></script><script src="theme.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', async () => {
+    // 1. Drawer Menu
+    const menuBtn = document.getElementById('menuBtn');
+    const drawer = document.getElementById('rightDrawer');
+    const backdrop = document.getElementById('drawerBackdrop');
+    const closeBtn = document.getElementById('drawerClose');
+    const toggleDrawer = (open) => {
+      drawer.classList.toggle('open', open);
+      backdrop.classList.toggle('open', open);
+      drawer.setAttribute('aria-hidden', String(!open));
+    };
+    if (menuBtn) menuBtn.addEventListener('click', () => toggleDrawer(true));
+    if (closeBtn) closeBtn.addEventListener('click', () => toggleDrawer(false));
+    if (backdrop) backdrop.addEventListener('click', () => toggleDrawer(false));
+
+    // Lightbox Zoom
+    const lightbox = document.getElementById('imgLightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    lightbox.addEventListener('click', () => lightbox.classList.add('hidden'));
+
+    // 2. Inisialisasi Supabase Client
+    const sbUrl = window.SUPABASE_URL || window.CONFIG?.SUPABASE_URL || window.KENZZ_CONFIG?.supabaseUrl;
+    const sbKey = window.SUPABASE_ANON_KEY || window.CONFIG?.SUPABASE_ANON_KEY || window.KENZZ_CONFIG?.supabaseAnonKey;
+    const sb = window.sb || window.supabaseClient || (window.supabase && sbUrl && sbKey ? window.supabase.createClient(sbUrl, sbKey) : null);
+
+    const feedEl = document.getElementById('channelFeed');
+    const counterEl = document.getElementById('postCounter');
+    const ownerShortcut = document.getElementById('ownerPostShortcut');
+
+    if (!sb) {
+      feedEl.innerHTML = '<div class="panel" style="border:2px solid var(--kz-card-border);">Konfigurasi Supabase belum terhubung.</div>';
+      return;
+    }
+
+    // 3. Cek apakah pengunjung yang membuka adalah OWNER (untuk tampilkan pintasan kelola)
+    try {
+      const { data: { session } } = await sb.auth.getSession();
+      if (session?.user) {
+        const { data: prof } = await sb.from('profiles').select('role').eq('id', session.user.id).maybeSingle();
+        if (prof && String(prof.role).toLowerCase() === 'owner') {
+          ownerShortcut.classList.remove('hidden');
+        }
+      }
+    } catch (_) {}
+
+    // 4. Muat seluruh postingan saluran testimoni
+    const esc = (s) => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    const fmtDate = (iso) => new Date(iso).toLocaleString('id-ID', {
+      day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+    });
+
+    const loadPosts = async () => {
+      const { data, error } = await sb
+        .from('testimonials')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        feedEl.innerHTML = `<div class="panel" style="border:2px solid var(--kz-card-border);">Gagal memuat saluran: ${esc(error.message)}</div>`;
+        return;
+      }
+
+      counterEl.textContent = `${data.length} Kiriman`;
+
+      if (!data.length) {
+        feedEl.innerHTML = '<div class="panel" style="border:2px solid var(--kz-card-border);">Belum ada kiriman testimoni di saluran ini.</div>';
+        return;
+      }
+
+      feedEl.innerHTML = data.map(item => `
+        <article class="ch-post">
+          <div class="ch-post-top">
+            <span class="ch-author">♛ OWNER KENZZ STORE</span>
+            <span class="ch-tag">${esc(item.tag || 'TRANSAKSI SUKSES')}</span>
+          </div>
+          ${item.image_url ? `<img class="ch-post-img" src="${esc(item.image_url)}" alt="Bukti Testimoni" loading="lazy">` : ''}
+          <p class="ch-post-msg">${esc(item.message)}</p>
+          <div class="ch-post-foot">
+            <span>✓ Terverifikasi oleh Owner</span>
+            <time>${fmtDate(item.created_at)}</time>
+          </div>
+        </article>
+      `).join('');
+
+      feedEl.querySelectorAll('.ch-post-img').forEach(img => {
+        img.addEventListener('click', () => {
+          lightboxImg.src = img.src;
+          lightbox.classList.remove('hidden');
+        });
+      });
+    };
+
+    await loadPosts();
+  });
+</script>
+</body></html>

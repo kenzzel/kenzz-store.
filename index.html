@@ -35,6 +35,47 @@
     scroll-behavior: smooth;
   }
 
+  /* === STYLING IKON SVG === */
+  .kz-svg {
+    width: 1.15em;
+    height: 1.15em;
+    display: inline-block;
+    vertical-align: middle;
+    flex-shrink: 0;
+  }
+
+  .kz-svg-sm {
+    width: 0.95em;
+    height: 0.95em;
+  }
+
+  .kz-svg-lg {
+    width: 1.45rem;
+    height: 1.45rem;
+  }
+
+  .logo,
+  .footrow b,
+  .eyebrow,
+  .kz-trust-pills span,
+  .kz-live-pill,
+  .kz-brand-banner strong,
+  .drawerLinks button,
+  .drawerAccount .btn,
+  .drawerTheme .btn,
+  .kz-hero-actions .btn,
+  .kz-hero-actions a.btn,
+  .promo .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .kz-brand-banner strong {
+    justify-content: center;
+    width: 100%;
+  }
+
   /* === INTRO SPLASH SCREEN === */
   .kenzz-intro-overlay {
     position: fixed;
@@ -118,7 +159,9 @@
   }
 
   /* === HEADER RINGKAS & MENU DRAWER === */
-  #menuBtn {
+  #menuBtn,
+  #themeToggle,
+  #drawerClose {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -319,9 +362,6 @@
   }
 
   .kz-live-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
     padding: 0.28rem 0.68rem;
     border-radius: 999px;
     background: var(--kz-badge-bg);
@@ -338,7 +378,6 @@
   }
 
   .kz-brand-banner strong {
-    display: block;
     font-family: 'Space Grotesk', sans-serif;
     font-size: 1.45rem;
     letter-spacing: 0.12em;
@@ -363,8 +402,8 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.3rem;
-    padding: 0.72rem 0.45rem;
+    gap: 0.45rem;
+    padding: 0.78rem 0.45rem;
     border-radius: 14px;
     background: var(--kz-card-bg);
     border: 2px solid var(--kz-card-border);
@@ -378,11 +417,6 @@
   .kz-cat-chip:hover {
     transform: translateY(-2px);
     border-color: var(--kz-card-hover);
-  }
-
-  .kz-cat-chip i {
-    font-style: normal;
-    font-size: 1.2rem;
   }
 
   /* Kartu Navigasi Cepat Beranda */
@@ -416,7 +450,6 @@
     border-radius: 12px;
     display: grid;
     place-items: center;
-    font-size: 1.15rem;
     flex-shrink: 0;
     background: linear-gradient(135deg, rgba(59, 130, 246, 0.18), rgba(168, 85, 247, 0.18));
     border: 2px solid var(--kz-card-border);
@@ -507,7 +540,10 @@
 
 <header class="topbar">
   <div class="container nav">
-    <a class="logo" href="#" onclick="return UI.go('home')">✦ KENZZ<span>STORE</span></a>
+    <a class="logo" href="#" onclick="return UI.go('home')">
+      <svg class="kz-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z"/></svg>
+      KENZZ<span>STORE</span>
+    </a>
     <nav id="desktopNav">
       <button class="active" data-go="home">Beranda</button>
       <button data-go="shop">Toko</button>
@@ -517,8 +553,12 @@
       <button data-go="contact">Kontak</button>
     </nav>
     <div class="navright">
-      <button class="iconbtn" id="themeToggle" type="button" aria-label="Ganti tema" title="Mode siang/malam">☀️</button>
-      <button class="iconbtn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
+      <button class="iconbtn" id="themeToggle" type="button" aria-label="Ganti tema" title="Mode siang/malam">
+        <svg class="kz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <button class="iconbtn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false">
+        <svg class="kz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
     </div>
   </div>
   <div id="mobileNav" class="container mobileNav hidden">
@@ -538,31 +578,60 @@
       <small>KENZZ STORE</small>
       <strong>Menu navigasi</strong>
     </div>
-    <button class="iconbtn" id="drawerClose" type="button" aria-label="Tutup menu">✕</button>
+    <button class="iconbtn" id="drawerClose" type="button" aria-label="Tutup menu">
+      <svg class="kz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
   </div>
 
   <nav class="drawerLinks" aria-label="Menu utama">
-    <button data-go="home"><span>⌂</span> Beranda</button>
-    <button data-go="shop"><span>▣</span> Toko</button>
-    <button data-go="upcoming"><span>✦</span> Produk Mendatang</button>
-    <button data-go="favorites"><span>♡</span> Favorit</button>
+    <button data-go="home">
+      <svg class="kz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Beranda
+    </button>
+    <button data-go="shop">
+      <svg class="kz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Toko
+    </button>
+    <button data-go="upcoming">
+      <svg class="kz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>
+      Produk Mendatang
+    </button>
+    <button data-go="favorites">
+      <svg class="kz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      Favorit
+    </button>
     <button class="kz-drawer-cart-btn" data-go="cart" aria-label="Keranjang">
-      <span class="kz-drawer-cart-left"><span>🛒</span> Keranjang</span>
+      <span class="kz-drawer-cart-left">
+        <svg class="kz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Keranjang
+      </span>
       <i class="kz-drawer-badge" id="cartCount">0</i>
     </button>
-    <button data-go="history"><span>◷</span> Riwayat</button>
-    <button data-go="contact"><span>?</span> Kontak</button>
+    <button data-go="history">
+      <svg class="kz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Riwayat
+    </button>
+    <button data-go="contact">
+      <svg class="kz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      Kontak
+    </button>
   </nav>
 
   <div class="drawerAccount">
-    <button class="btn main" id="navProfile" type="button">♙ Profil</button>
+    <button class="btn main" id="navProfile" type="button">
+      <svg class="kz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Profil
+    </button>
     <button class="btn main" id="navLogin" type="button">Login</button>
     <a class="btn outline" id="navOwnerLogin" href="owner-login.html">Login Owner</a>
   </div>
 
   <div class="drawerTheme">
     <span>Mode tampilan</span>
-    <button id="drawerThemeToggle" class="btn main" type="button">☀️ Mode Siang</button>
+    <button id="drawerThemeToggle" class="btn main" type="button">
+      <svg class="kz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      Mode Siang
+    </button>
   </div>
 </aside>
 
@@ -571,42 +640,66 @@
     <!-- 1. HERO UTAMA BERANDA -->
     <div class="kz-hero-card kz-reveal">
       <div class="kz-hero-left">
-        <div class="eyebrow">✦ KENZZ STORE • DIGITAL MARKETPLACE</div>
+        <div class="eyebrow">
+          <svg class="kz-svg kz-svg-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z"/></svg>
+          KENZZ STORE • DIGITAL MARKETPLACE
+        </div>
         <h1>Kebutuhan Digital &amp; <span>Aplikasi Premium</span> Tanpa Ribet.</h1>
         <p class="kz-hero-desc">Belanja aplikasi premium, paket digital, dan voucher pilihan dengan stok real-time, harga transparan, serta konfirmasi pesanan cepat langsung ke WhatsApp Admin.</p>
         <div class="kz-hero-actions">
-          <button class="btn main large" data-go="shop">Jelajahi Toko <b>↗</b></button>
+          <button class="btn main large" data-go="shop">
+            Jelajahi Toko
+            <svg class="kz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </button>
           <button class="btn soft large" data-go="upcoming">Produk Mendatang</button> 
-        <button class="btn outline large" data-go="contact">Hubungi Admin</button>
-          <a class="btn soft large" href="testimoni.html">📢 Saluran Testimoni</a>
+          <button class="btn outline large" data-go="contact">Hubungi Admin</button>
+          <a class="btn soft large" href="testimoni.html">
+            <svg class="kz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+            Saluran Testimoni
+          </a>
         </div>
         <div class="kz-trust-pills">
-          <span>✧ Stok Real-Time</span>
-          <span>✧ Checkout Cepat via WA</span>
-          <span>✧ Aman &amp; Terpercaya</span>
+          <span>
+            <svg class="kz-svg kz-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>
+            Stok Real-Time
+          </span>
+          <span>
+            <svg class="kz-svg kz-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>
+            Checkout Cepat via WA
+          </span>
+          <span>
+            <svg class="kz-svg kz-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>
+            Aman &amp; Terpercaya
+          </span>
         </div>
       </div>
 
       <div class="kz-showcase">
         <div class="kz-showcase-top">
           <span class="eyebrow" style="margin:0;">YOUR DIGITAL PARADISE</span>
-          <span class="kz-live-pill">● READY STOCK</span>
+          <span class="kz-live-pill">
+            <svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor" aria-hidden="true"><circle cx="4" cy="4" r="4"/></svg>
+            READY STOCK
+          </span>
         </div>
         <div class="kz-brand-banner">
-          <strong>✦ KENZZ STORE</strong>
+          <strong>
+            <svg class="kz-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z"/></svg>
+            KENZZ STORE
+          </strong>
           <small>PREMIUM DIGITAL HUB</small>
         </div>
         <div class="kz-cat-list">
           <button type="button" class="kz-cat-chip" data-go="shop">
-            <i>📱</i>
+            <svg class="kz-svg kz-svg-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
             <span>Aplikasi</span>
           </button>
           <button type="button" class="kz-cat-chip" data-go="shop">
-            <i>⚡</i>
+            <svg class="kz-svg kz-svg-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             <span>Digital</span>
           </button>
           <button type="button" class="kz-cat-chip" data-go="shop">
-            <i>🎟️</i>
+            <svg class="kz-svg kz-svg-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>
             <span>Voucher</span>
           </button>
         </div>
@@ -616,28 +709,36 @@
     <!-- 2. AKSES CEPAT MENU TOKO -->
     <div class="kz-quick-grid">
       <button type="button" class="kz-quick-card kz-reveal" data-go="shop">
-        <div class="kz-quick-icon">▣</div>
+        <div class="kz-quick-icon">
+          <svg class="kz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </div>
         <div>
           <strong>Katalog Toko</strong>
           <span>Lihat semua produk digital &amp; stok tersedia</span>
         </div>
       </button>
       <button type="button" class="kz-quick-card kz-reveal" data-go="upcoming">
-        <div class="kz-quick-icon">✦</div>
+        <div class="kz-quick-icon">
+          <svg class="kz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>
+        </div>
         <div>
           <strong>Produk Mendatang</strong>
           <span>Intip rilisan layanan &amp; promo berikutnya</span>
         </div>
       </button>
       <button type="button" class="kz-quick-card kz-reveal" data-go="favorites">
-        <div class="kz-quick-icon">♡</div>
+        <div class="kz-quick-icon">
+          <svg class="kz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
         <div>
           <strong>Produk Favorit</strong>
           <span>Akses daftar produk yang kamu simpan</span>
         </div>
       </button>
       <button type="button" class="kz-quick-card kz-reveal" data-go="history">
-        <div class="kz-quick-icon">◷</div>
+        <div class="kz-quick-icon">
+          <svg class="kz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
         <div>
           <strong>Riwayat Pesanan</strong>
           <span>Cek status dan catatan transaksi kamu</span>
@@ -652,7 +753,10 @@
           <div class="eyebrow">CURATED FOR YOU</div>
           <h2>Produk pilihan</h2>
         </div>
-        <button class="textbtn" data-go="shop">Lihat semua →</button>
+        <button class="textbtn" data-go="shop" style="display:inline-flex;align-items:center;gap:0.35rem;">
+          Lihat semua
+          <svg class="kz-svg kz-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
       </div>
       <div id="featured" class="productGrid"></div>
     </div>
@@ -687,16 +791,77 @@
         <h2>One store, many possibilities.</h2>
         <p>Siap upgrade layanan digitalmu hari ini? Cek katalog lengkap sekarang.</p>
       </div>
-      <button class="btn main" data-go="shop">Mulai belanja ↗</button>
+      <button class="btn main" data-go="shop">
+        Mulai belanja
+        <svg class="kz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+      </button>
     </div>
   </section>
 </main>
 
-<footer class="footer"><div class="container footrow"><b>✦ KENZZ STORE</b><span>Aman, praktis &amp; terpercaya</span><span>© 2026 Kenzz Store. All rights reserved.</span><button class="textbtn" data-go="contact">Bantuan</button></div></footer>
+<footer class="footer">
+  <div class="container footrow">
+    <b>
+      <svg class="kz-svg kz-svg-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z"/></svg>
+      KENZZ STORE
+    </b>
+    <span>Aman, praktis &amp; terpercaya</span>
+    <span>© 2026 Kenzz Store. All rights reserved.</span>
+    <button class="textbtn" data-go="contact">Bantuan</button>
+  </div>
+</footer>
 
+<div class="modalWrap hidden" id="authModal">
+  <div class="modal">
+    <div class="modalTop">
+      <div>
+        <div class="eyebrow">WELCOME BACK</div>
+        <h2 id="authHeading">Masuk akun</h2>
+      </div>
+      <button class="close" data-close="authModal" aria-label="Tutup modal">
+        <svg class="kz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="authSwitch"><button class="tab active" data-authmode="login">Login</button><button class="tab" data-authmode="register">Register</button></div>
+    <form id="authForm" class="form">
+      <label class="label">Nama (untuk register)</label>
+      <input class="input" id="authName" placeholder="Nama kamu">
+      <label class="label">Email</label>
+      <input class="input" id="authEmail" type="email" required placeholder="nama@email.com">
+      <label class="label">Password</label>
+      <input class="input" id="authPassword" type="password" required minlength="6" placeholder="Minimal 6 karakter">
+      <button class="btn main full" id="authSubmit">Masuk</button>
+    </form>
+    <div class="dividerText">atau lanjutkan dengan</div>
+    <div class="oauth"><button class="btn outline" id="googleBtn">Google</button><button class="btn outline" id="githubBtn">GitHub</button><button class="btn outline" id="tiktokBtn">TikTok</button></div>
+    <p class="hint">OAuth harus diaktifkan pada dashboard provider dan Supabase. TikTok memerlukan OAuth backend khusus.</p>
+  </div>
+</div>
 
-<div class="modalWrap hidden" id="authModal"><div class="modal"><div class="modalTop"><div><div class="eyebrow">WELCOME BACK</div><h2 id="authHeading">Masuk akun</h2></div><button class="close" data-close="authModal">×</button></div><div class="authSwitch"><button class="tab active" data-authmode="login">Login</button><button class="tab" data-authmode="register">Register</button></div><form id="authForm" class="form"><label class="label">Nama (untuk register)</label><input class="input" id="authName" placeholder="Nama kamu"><label class="label">Email</label><input class="input" id="authEmail" type="email" required placeholder="nama@email.com"><label class="label">Password</label><input class="input" id="authPassword" type="password" required minlength="6" placeholder="Minimal 6 karakter"><button class="btn main full" id="authSubmit">Masuk</button></form><div class="dividerText">atau lanjutkan dengan</div><div class="oauth"><button class="btn outline" id="googleBtn">Google</button><button class="btn outline" id="githubBtn">GitHub</button><button class="btn outline" id="tiktokBtn">TikTok</button></div><p class="hint">OAuth harus diaktifkan pada dashboard provider dan Supabase. TikTok memerlukan OAuth backend khusus.</p></div></div>
-<div class="modalWrap hidden" id="checkoutModal"><div class="modal"><div class="modalTop"><div><div class="eyebrow">MANUAL ORDER</div><h2>Konfirmasi pesanan</h2></div><button class="close" data-close="checkoutModal">×</button></div><div id="checkoutSummary"></div><label class="label" for="customerName">Nama pembeli</label><input class="input" id="customerName" required maxlength="100" placeholder="Nama kamu"><label class="label" for="customerPhone">Nomor WhatsApp kamu</label><input class="input" id="customerPhone" type="tel" required placeholder="08xxxxxxxxxx"><label class="label" for="deliveryEmail">Email penerima produk digital</label><input class="input" id="deliveryEmail" type="email" required placeholder="email untuk pengiriman"><p class="hint">Setelah menekan tombol, WhatsApp Owner akan terbuka dengan rincian pesanan. Pembayaran dan konfirmasi dilakukan manual bersama Owner. Jangan kirim password akun pribadi.</p><div class="paymentMethods"><b>Pembayaran manual</b><p class="muted">Owner akan mengirim instruksi pembayaran melalui WhatsApp. Metode dapat berupa QRIS, DANA, GoPay, atau transfer bank.</p></div><button class="btn main full" id="confirmCheckout">Kirim pesanan ke WhatsApp Owner</button></div></div>
+<div class="modalWrap hidden" id="checkoutModal">
+  <div class="modal">
+    <div class="modalTop">
+      <div>
+        <div class="eyebrow">MANUAL ORDER</div>
+        <h2>Konfirmasi pesanan</h2>
+      </div>
+      <button class="close" data-close="checkoutModal" aria-label="Tutup modal">
+        <svg class="kz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div id="checkoutSummary"></div>
+    <label class="label" for="customerName">Nama pembeli</label>
+    <input class="input" id="customerName" required maxlength="100" placeholder="Nama kamu">
+    <label class="label" for="customerPhone">Nomor WhatsApp kamu</label>
+    <input class="input" id="customerPhone" type="tel" required placeholder="08xxxxxxxxxx">
+    <label class="label" for="deliveryEmail">Email penerima produk digital</label>
+    <input class="input" id="deliveryEmail" type="email" required placeholder="email untuk pengiriman">
+    <p class="hint">Setelah menekan tombol, WhatsApp Owner akan terbuka dengan rincian pesanan. Pembayaran dan konfirmasi dilakukan manual bersama Owner. Jangan kirim password akun pribadi.</p>
+    <div class="paymentMethods"><b>Pembayaran manual</b><p class="muted">Owner akan mengirim instruksi pembayaran melalui WhatsApp. Metode dapat berupa QRIS, DANA, GoPay, atau transfer bank.</p></div>
+    <button class="btn main full" id="confirmCheckout">Kirim pesanan ke WhatsApp Owner</button>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 <script src="config.js"></script><script src="theme.js"></script><script src="app.js"></script>
 <script>
@@ -748,4 +913,5 @@
     }
   });
 </script>
-</body></html>
+</body>
+</html>
